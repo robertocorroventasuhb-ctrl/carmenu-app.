@@ -7,6 +7,7 @@ import {
   serial,
   text,
   timestamp,
+  unique,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
@@ -56,4 +57,18 @@ export const avisosContenido = pgTable(
     creadoEn: timestamp("creado_en", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("avisos_contenido_reporte_id_idx").on(t.reporteId)],
+);
+
+/** Un voto por teléfono por reporte, para subir su prioridad. Solo se guarda el hash del dispositivo. */
+export const votos = pgTable(
+  "votos",
+  {
+    id: serial("id").primaryKey(),
+    reporteId: uuid("reporte_id")
+      .notNull()
+      .references(() => reportes.id),
+    huellaDispositivo: text("huella_dispositivo").notNull(),
+    creadoEn: timestamp("creado_en", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique("votos_reporte_dispositivo_unico").on(t.reporteId, t.huellaDispositivo)],
 );

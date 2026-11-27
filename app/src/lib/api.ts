@@ -80,6 +80,12 @@ export function crearReporte(datos: NuevoReporte) {
   return pedir<{ id: string }>("/api/reportes", { method: "POST", body: JSON.stringify(datos) });
 }
 
+export function votar(reporteId: string) {
+  return pedir<{ votos: number; yaVoto: boolean }>(`/api/reportes/${encodeURIComponent(reporteId)}/votos`, {
+    method: "POST",
+  });
+}
+
 export function enviarAviso(reporteId: string, motivo: string) {
   return pedir<{ ok: true }>(`/api/reportes/${encodeURIComponent(reporteId)}/avisos`, {
     method: "POST",

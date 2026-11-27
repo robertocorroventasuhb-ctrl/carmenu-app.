@@ -46,6 +46,13 @@ export default function Privacidad() {
         nadie y solo se usan para el límite diario.
       </p>
 
+      <h2>Votos</h2>
+      <p>
+        Puedes votar una vez por cada reporte para subir su prioridad. Para evitar votos repetidos guardamos,
+        junto al voto, el mismo código irreversible del identificador de tu teléfono. El número total de
+        votos de cada reporte es público; quién votó no se muestra a nadie.
+      </p>
+
       <h2>Permisos del teléfono</h2>
       <ul>
         <li><strong>Cámara y fotos:</strong> solo para tomar o elegir la foto del problema.</li>

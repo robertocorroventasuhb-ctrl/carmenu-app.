@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
@@ -16,7 +17,7 @@ import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from "react-native
 import { Boton } from "@/components/Boton";
 import { CategoriaEtiqueta } from "@/components/CategoriaEtiqueta";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
-import { enviarAviso, obtenerReporte } from "@/lib/api";
+import { enviarAviso, obtenerReporte, votar } from "@/lib/api";
 import { fecha } from "@/lib/formato";
 import type { Reporte } from "@/lib/tipos";
 
@@ -34,6 +35,20 @@ export default function DetalleReporte() {
   const [reporte, setReporte] = useState<Reporte | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [avisoAbierto, setAvisoAbierto] = useState(false);
+  const [votando, setVotando] = useState(false);
+
+  async function alVotar() {
+    if (!reporte || reporte.yaVoto) return;
+    setVotando(true);
+    try {
+      const r = await votar(reporte.id);
+      setReporte({ ...reporte, votos: r.votos, yaVoto: true });
+    } catch (e) {
+      Alert.alert("No se pudo registrar tu voto", (e as Error).message);
+    } finally {
+      setVotando(false);
+    }
+  }
 
   useEffect(() => {
     if (!id) return;
@@ -75,6 +90,31 @@ export default function DetalleReporte() {
 
         {/* Text muestra el contenido tal cual, sin interpretar HTML ni código. */}
         <Text className="mb-4 text-base leading-6 text-gray-900">{reporte.descripcion}</Text>
+
+        <Pressable
+          onPress={alVotar}
+          disabled={reporte.yaVoto || votando}
+          accessibilityRole="button"
+          accessibilityState={{ selected: !!reporte.yaVoto }}
+          className={`mb-5 flex-row items-center justify-between rounded-xl border px-4 py-3 ${
+            reporte.yaVoto ? "border-marca bg-marca-claro" : "border-marca bg-white"
+          }`}
+        >
+          <View className="flex-1 flex-row items-center gap-3">
+            {votando ? (
+              <ActivityIndicator color="#0B7285" />
+            ) : (
+              <Ionicons name={reporte.yaVoto ? "arrow-up-circle" : "arrow-up-circle-outline"} size={28} color="#0B7285" />
+            )}
+            <View className="flex-1">
+              <Text className="text-base font-semibold text-marca">
+                {reporte.yaVoto ? "Ya votaste por este reporte" : "Yo también lo veo"}
+              </Text>
+              <Text className="text-xs text-gray-600">Vota para subir su prioridad</Text>
+            </View>
+          </View>
+          <Text className="text-xl font-bold text-marca">{reporte.votos}</Text>
+        </Pressable>
 
         <Text className="text-xs font-semibold uppercase text-gray-500">Fecha</Text>
         <Text className="mb-4 text-sm text-gray-800">{fecha(reporte.creadoEn)}</Text>

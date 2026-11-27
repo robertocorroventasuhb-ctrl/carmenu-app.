@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { categorias, reportes } from "@/db/schema";
 
 /** Campos públicos de un reporte. La huella nunca se incluye. */
@@ -10,6 +11,7 @@ export const camposPublicos = {
   fotoUrl: reportes.fotoUrl,
   estado: reportes.estado,
   creadoEn: reportes.creadoEn,
+  votos: sql<number>`(SELECT count(*) FROM votos WHERE votos.reporte_id = ${reportes.id})::int`.mapWith(Number),
   categoria: {
     id: categorias.id,
     nombre: categorias.nombre,

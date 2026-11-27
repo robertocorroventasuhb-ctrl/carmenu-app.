@@ -5,6 +5,7 @@ import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, Tex
 import { CategoriaEtiqueta } from "@/components/CategoriaEtiqueta";
 import { Chip } from "@/components/Chip";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { Votos } from "@/components/Votos";
 import { obtenerReportes } from "@/lib/api";
 import { ESTADOS, fechaCorta } from "@/lib/formato";
 import type { Estado, Reporte } from "@/lib/tipos";
@@ -147,7 +148,10 @@ function Fila({ reporte }: { reporte: Reporte }) {
           <Text className="my-1 text-sm text-gray-700" numberOfLines={2}>
             {reporte.descripcion}
           </Text>
-          <EstadoEtiqueta estado={reporte.estado} />
+          <View className="flex-row items-center justify-between">
+            <EstadoEtiqueta estado={reporte.estado} />
+            <Votos votos={reporte.votos} />
+          </View>
         </View>
       </Pressable>
     </Link>

@@ -11,5 +11,8 @@ export type Reporte = {
   fotoUrl: string;
   estado: Estado;
   creadoEn: string;
+  votos: number;
+  /** Solo viene en el detalle: si este teléfono ya votó. */
+  yaVoto?: boolean;
   categoria: Categoria;
 };

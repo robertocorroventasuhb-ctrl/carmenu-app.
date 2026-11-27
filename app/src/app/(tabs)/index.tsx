@@ -7,6 +7,7 @@ import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from "react-native
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CategoriaEtiqueta } from "@/components/CategoriaEtiqueta";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { Votos } from "@/components/Votos";
 import { obtenerReportesMapa } from "@/lib/api";
 import { REGION_CARMEN } from "@/lib/config";
 import type { Reporte } from "@/lib/tipos";
@@ -69,7 +70,10 @@ export default function Inicio() {
               <Image source={{ uri: seleccionado.fotoUrl }} style={{ width: 96, height: 96 }} contentFit="cover" />
               <View className="flex-1 justify-between p-3">
                 <CategoriaEtiqueta categoria={seleccionado.categoria} />
-                <EstadoEtiqueta estado={seleccionado.estado} />
+                <View className="flex-row items-center gap-3">
+                  <EstadoEtiqueta estado={seleccionado.estado} />
+                  <Votos votos={seleccionado.votos} />
+                </View>
                 <Text className="text-sm font-semibold text-marca">Ver detalle ›</Text>
               </View>
             </Pressable>

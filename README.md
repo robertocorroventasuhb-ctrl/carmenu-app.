@@ -54,6 +54,7 @@ Comprueba que funciona abriendo <http://localhost:3000/api/categorias> y <http:/
 | POST | `/api/subidas` | Da una URL firmada para subir una foto a R2 (JPEG, PNG o WebP, máximo 5 MB). |
 | POST | `/api/reportes` | Crea un reporte (siempre con estado `recibido`). |
 | POST | `/api/reportes/:id/avisos` | Guarda un aviso de contenido inapropiado. |
+| POST | `/api/reportes/:id/votos` | Registra el voto de este teléfono para subir la prioridad (uno por teléfono por reporte). |
 
 No existe ninguna ruta para editar o borrar reportes ni para cambiar su estado; cualquier `PUT`,
 `PATCH` o `DELETE` responde 405.
@@ -126,6 +127,9 @@ Identificadores de la app: `com.carmenu.reportes` (Android e iPhone). Se pueden 
 ## Reglas de esta etapa
 
 - Sin cuentas: no se pide nombre, teléfono ni correo.
+- Votos: cada teléfono puede votar una vez por reporte ("Yo también lo veo") para subir su prioridad.
+  Se guarda solo el hash del identificador del dispositivo en la tabla `votos`. Para ver los reportes
+  más votados: `SELECT reporte_id, count(*) FROM votos GROUP BY 1 ORDER BY 2 DESC;`
 - Máximo 5 reportes por día por teléfono (y 30 por IP, como apoyo). La app genera un identificador
   aleatorio que guarda con `expo-secure-store`; la API solo guarda hashes en `huella_dispositivo`.
 - Las fotos se reducen en el teléfono (lado largo de 1600 px) y se vuelven a guardar como JPEG, lo que
