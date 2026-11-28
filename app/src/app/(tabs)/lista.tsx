@@ -1,12 +1,18 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
-import { Link } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
-import { CategoriaEtiqueta } from "@/components/CategoriaEtiqueta";
+import { ActivityIndicator, FlatList, RefreshControl, ScrollView, Text, View } from "react-native";
+import Animated, { FadeInDown } from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { IconoCategoria } from "@/components/CategoriaEtiqueta";
 import { Chip } from "@/components/Chip";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { Tocable } from "@/components/Tocable";
 import { Votos } from "@/components/Votos";
 import { obtenerReportes } from "@/lib/api";
+import { iconoCategoria } from "@/lib/categoriaIcono";
 import { ESTADOS, fechaCorta } from "@/lib/formato";
 import type { Estado, Reporte } from "@/lib/tipos";
 import { useCategorias } from "@/lib/useCategorias";
@@ -65,53 +71,60 @@ export default function Lista() {
     }
   }
 
-  const filtros = (
-    <View className="border-b border-gray-200 bg-white py-2">
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="px-4">
-        <Chip etiqueta="Todas" activo={!categoria} onPress={() => setCategoria(undefined)} />
-        {categorias.map((c) => (
-          <Chip
-            key={c.id}
-            etiqueta={c.nombre}
-            color={c.color}
-            activo={categoria === c.id}
-            onPress={() => setCategoria(categoria === c.id ? undefined : c.id)}
-          />
-        ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="mt-2 px-4">
-        <Chip etiqueta="Todos los estados" activo={!estado} onPress={() => setEstado(undefined)} />
-        {ESTADOS.map((e) => (
-          <Chip
-            key={e.valor}
-            etiqueta={e.etiqueta}
-            activo={estado === e.valor}
-            onPress={() => setEstado(estado === e.valor ? undefined : e.valor)}
-          />
-        ))}
-      </ScrollView>
-    </View>
-  );
-
   return (
     <View className="flex-1 bg-gray-50">
-      {filtros}
+      <LinearGradient colors={["#0FA3B1", "#0B7285"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+        <SafeAreaView edges={["top"]}>
+          <View className="px-4 pb-4 pt-3">
+            <Text className="text-2xl font-extrabold text-white">Reportes recientes</Text>
+            <Text className="text-sm text-white/85">Lo que la gente está viendo en Ciudad del Carmen</Text>
+          </View>
+        </SafeAreaView>
+      </LinearGradient>
+
+      <View className="-mt-2 rounded-t-3xl bg-gray-50 pb-1 pt-3">
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="px-4 py-1">
+          <Chip etiqueta="Todas" icono="apps" activo={!categoria} onPress={() => setCategoria(undefined)} />
+          {categorias.map((c) => (
+            <Chip
+              key={c.id}
+              etiqueta={c.nombre}
+              color={c.color}
+              icono={iconoCategoria(c.nombre)}
+              activo={categoria === c.id}
+              onPress={() => setCategoria(categoria === c.id ? undefined : c.id)}
+            />
+          ))}
+        </ScrollView>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="px-4 py-1">
+          <Chip etiqueta="Todos los estados" activo={!estado} onPress={() => setEstado(undefined)} />
+          {ESTADOS.map((e) => (
+            <Chip
+              key={e.valor}
+              etiqueta={e.etiqueta}
+              color={e.color}
+              activo={estado === e.valor}
+              onPress={() => setEstado(estado === e.valor ? undefined : e.valor)}
+            />
+          ))}
+        </ScrollView>
+      </View>
+
       <FlatList
         data={reportes}
         keyExtractor={(r) => r.id}
-        renderItem={({ item }) => <Fila reporte={item} />}
+        renderItem={({ item, index }) => <Fila reporte={item} indice={index} />}
+        contentContainerClassName="px-4 pb-6 pt-2"
         onEndReached={cargarMas}
         onEndReachedThreshold={0.5}
         refreshControl={
           <RefreshControl refreshing={refrescando} onRefresh={() => cargarPrimera(true)} colors={["#0B7285"]} tintColor="#0B7285" />
         }
-        ItemSeparatorComponent={() => <View className="h-px bg-gray-200" />}
         ListEmptyComponent={
           cargando ? undefined : (
-            <View className="items-center p-8">
-              <Text className="text-center text-gray-600">
-                {error ?? "Todavía no hay reportes con estos filtros."}
-              </Text>
+            <View className="items-center p-10">
+              <Ionicons name={error ? "cloud-offline-outline" : "search-outline"} size={48} color="#9CA3AF" />
+              <Text className="mt-3 text-center text-gray-600">{error ?? "Todavía no hay reportes con estos filtros."}</Text>
             </View>
           )
         }
@@ -121,9 +134,9 @@ export default function Lista() {
               <ActivityIndicator color="#0B7285" />
             </View>
           ) : error && reportes.length ? (
-            <Pressable onPress={cargarMas} className="p-4">
+            <Tocable onPress={cargarMas} className="p-4">
               <Text className="text-center text-sm text-red-700">{error} Toca para reintentar.</Text>
-            </Pressable>
+            </Tocable>
           ) : undefined
         }
       />
@@ -131,21 +144,34 @@ export default function Lista() {
   );
 }
 
-function Fila({ reporte }: { reporte: Reporte }) {
+function Fila({ reporte, indice }: { reporte: Reporte; indice: number }) {
   return (
-    <Link href={{ pathname: "/reporte/[id]", params: { id: reporte.id } }} asChild>
-      <Pressable className="flex-row gap-3 bg-white p-3">
-        <Image
-          source={{ uri: reporte.fotoUrl }}
-          style={{ width: 72, height: 72, borderRadius: 10, backgroundColor: "#E5E7EB" }}
-          contentFit="cover"
-        />
-        <View className="flex-1">
-          <View className="flex-row items-center justify-between">
-            <CategoriaEtiqueta categoria={reporte.categoria} />
-            <Text className="text-xs text-gray-500">{fechaCorta(reporte.creadoEn)}</Text>
+    <Animated.View entering={FadeInDown.delay(Math.min(indice, 8) * 60).springify().damping(16)}>
+      <Tocable
+        onPress={() => router.push({ pathname: "/reporte/[id]", params: { id: reporte.id } })}
+        escala={0.97}
+        className="mb-3 flex-row gap-3 rounded-3xl bg-white p-3"
+        style={{ shadowColor: "#000", shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 }}
+      >
+        <View>
+          <Image
+            source={{ uri: reporte.fotoUrl }}
+            style={{ width: 84, height: 84, borderRadius: 18, backgroundColor: "#E5E7EB" }}
+            contentFit="cover"
+            transition={200}
+          />
+          <View className="absolute -bottom-1 -right-1 rounded-full border-2 border-white">
+            <IconoCategoria categoria={reporte.categoria} tam={26} />
           </View>
-          <Text className="my-1 text-sm text-gray-700" numberOfLines={2}>
+        </View>
+        <View className="flex-1 justify-between">
+          <View className="flex-row items-center justify-between">
+            <Text className="text-sm font-extrabold text-gray-900" style={{ color: reporte.categoria.color }}>
+              {reporte.categoria.nombre}
+            </Text>
+            <Text className="text-xs text-gray-400">{fechaCorta(reporte.creadoEn)}</Text>
+          </View>
+          <Text className="my-1 text-sm leading-5 text-gray-700" numberOfLines={2}>
             {reporte.descripcion}
           </Text>
           <View className="flex-row items-center justify-between">
@@ -153,7 +179,7 @@ function Fila({ reporte }: { reporte: Reporte }) {
             <Votos votos={reporte.votos} />
           </View>
         </View>
-      </Pressable>
-    </Link>
+      </Tocable>
+    </Animated.View>
   );
 }

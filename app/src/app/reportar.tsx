@@ -1,7 +1,10 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import * as ImagePicker from "expo-image-picker";
+import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring, ZoomIn } from "react-native-reanimated";
 import {
   ActivityIndicator,
   Alert,
@@ -16,10 +19,12 @@ import {
 import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE, type MapPressEvent } from "react-native-maps";
 import { Boton } from "@/components/Boton";
 import { Chip } from "@/components/Chip";
+import { vibrar } from "@/components/Tocable";
 import { crearReporte, ErrorApi } from "@/lib/api";
 import { dentroDeCarmen, MAX_DESCRIPCION, REGION_CARMEN } from "@/lib/config";
 import { ErrorFoto, prepararFoto, subirFoto, type FotoLista } from "@/lib/foto";
 import { direccionAproximada, ubicacionActual, type Punto } from "@/lib/ubicacion";
+import { iconoCategoria } from "@/lib/categoriaIcono";
 import { useCategorias } from "@/lib/useCategorias";
 
 const proveedorMapa = Platform.OS === "android" ? PROVIDER_GOOGLE : PROVIDER_DEFAULT;
@@ -129,6 +134,7 @@ export default function Reportar() {
         direccionAproximada: direccion,
         fotoClave,
       });
+      vibrar("exito");
       Alert.alert("¡Reporte enviado!", "Gracias por ayudar a mejorar Ciudad del Carmen.");
       router.replace({ pathname: "/reporte/[id]", params: { id } });
     } catch (e) {
@@ -150,108 +156,191 @@ export default function Reportar() {
     sin_senal: "No pudimos obtener tu ubicación. Toca el mapa para marcar dónde está el problema.",
   };
 
+  const pasos = [!!foto, !!punto, !!categoriaId, descripcion.trim().length > 0];
+  const completos = pasos.filter(Boolean).length;
+
   return (
-    <KeyboardAvoidingView className="flex-1 bg-white" behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <ScrollView className="flex-1" contentContainerClassName="p-4 pb-10" keyboardShouldPersistTaps="handled">
-        {/* 1. Foto */}
-        <Text className="mb-2 text-base font-bold text-gray-900">1. Foto del problema</Text>
-        {foto ? (
-          <View className="mb-2 overflow-hidden rounded-xl">
-            <Image source={{ uri: foto.uri }} style={{ width: "100%", aspectRatio: 4 / 3 }} contentFit="cover" />
-          </View>
-        ) : null}
-        {procesandoFoto ? (
-          <View className="mb-2 flex-row items-center gap-2">
-            <ActivityIndicator color="#0B7285" />
-            <Text className="text-gray-600">Preparando la foto…</Text>
-          </View>
-        ) : null}
-        <View className="mb-6 flex-row gap-3">
-          <Boton
-            className="flex-1"
-            texto={foto ? "Tomar otra" : "Tomar foto"}
-            onPress={tomarFoto}
-            deshabilitado={procesandoFoto}
-          />
-          <Boton
-            className="flex-1"
-            variante="secundario"
-            texto="Elegir de galería"
-            onPress={elegirFoto}
-            deshabilitado={procesandoFoto}
-          />
-        </View>
-
-        {/* 2. Ubicación */}
-        <Text className="mb-2 text-base font-bold text-gray-900">2. Ubicación</Text>
-        <Text className="mb-2 text-sm text-gray-600">{avisoUbicacion[estadoUbicacion]}</Text>
-        <View className="mb-2 h-64 overflow-hidden rounded-xl border border-gray-200">
-          <MapView
-            ref={mapa}
-            provider={proveedorMapa}
-            style={{ flex: 1 }}
-            initialRegion={REGION_CARMEN}
-            onPress={alTocarMapa}
-            showsUserLocation={estadoUbicacion === "lista"}
-            toolbarEnabled={false}
-          >
-            {punto ? (
-              <Marker
-                coordinate={punto}
-                draggable
-                onDragEnd={(e) => {
-                  const p = e.nativeEvent.coordinate;
-                  if (dentroDeCarmen(p.latitude, p.longitude)) moverPunto(p);
-                  else {
-                    Alert.alert("Fuera de la zona", "El punto debe estar dentro de Ciudad del Carmen.");
-                    setPunto({ ...punto });
-                  }
-                }}
-                pinColor="#0B7285"
-              />
-            ) : null}
-          </MapView>
-        </View>
-        <Text className="mb-6 text-sm text-gray-500">
-          {punto ? (direccion ?? "Dirección aproximada no disponible") : "Aún no hay punto marcado."}
-        </Text>
-
-        {/* 3. Categoría */}
-        <Text className="mb-2 text-base font-bold text-gray-900">3. Tipo de problema</Text>
-        {errorCategorias ? <Text className="mb-2 text-sm text-red-700">{errorCategorias}</Text> : null}
-        <View className="mb-6 flex-row flex-wrap gap-y-2">
-          {categorias.map((c) => (
-            <Chip
-              key={c.id}
-              etiqueta={c.nombre}
-              color={c.color}
-              activo={categoriaId === c.id}
-              onPress={() => setCategoriaId(c.id)}
+    <KeyboardAvoidingView className="flex-1 bg-gray-50" behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <Progreso completos={completos} total={pasos.length} />
+      <ScrollView className="flex-1" contentContainerClassName="p-4 pb-12" keyboardShouldPersistTaps="handled">
+        <Seccion numero={1} titulo="Foto del problema" listo={pasos[0]!} retraso={0}>
+          {foto ? (
+            <Animated.View entering={ZoomIn.springify().damping(14)} className="mb-3 overflow-hidden rounded-2xl">
+              <Image source={{ uri: foto.uri }} style={{ width: "100%", aspectRatio: 4 / 3 }} contentFit="cover" transition={250} />
+            </Animated.View>
+          ) : (
+            <View className="mb-3 items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 py-8">
+              <Ionicons name="image-outline" size={40} color="#ADB5BD" />
+              <Text className="mt-2 text-sm text-gray-500">Agrega una foto clara del problema</Text>
+            </View>
+          )}
+          {procesandoFoto ? (
+            <View className="mb-3 flex-row items-center gap-2">
+              <ActivityIndicator color="#0B7285" />
+              <Text className="text-gray-600">Preparando la foto…</Text>
+            </View>
+          ) : null}
+          <View className="flex-row gap-3">
+            <Boton
+              className="flex-1"
+              icono="camera"
+              texto={foto ? "Tomar otra" : "Tomar foto"}
+              onPress={tomarFoto}
+              deshabilitado={procesandoFoto}
             />
-          ))}
-        </View>
+            <Boton
+              className="flex-1"
+              variante="secundario"
+              icono="images-outline"
+              texto="Galería"
+              onPress={elegirFoto}
+              deshabilitado={procesandoFoto}
+            />
+          </View>
+        </Seccion>
 
-        {/* 4. Descripción */}
-        <Text className="mb-2 text-base font-bold text-gray-900">4. Descripción corta</Text>
-        <TextInput
-          className="min-h-24 rounded-xl border border-gray-300 p-3 text-base text-gray-900"
-          placeholder="Ej. Bache grande frente a la tienda, en el carril derecho."
-          placeholderTextColor="#9CA3AF"
-          multiline
-          maxLength={MAX_DESCRIPCION}
-          value={descripcion}
-          onChangeText={setDescripcion}
-          textAlignVertical="top"
-        />
-        <Text className="mb-6 mt-1 text-right text-xs text-gray-500">
-          {descripcion.length}/{MAX_DESCRIPCION}
-        </Text>
+        <Seccion numero={2} titulo="Ubicación" listo={pasos[1]!} retraso={80}>
+          <Text className="mb-3 text-sm text-gray-600">{avisoUbicacion[estadoUbicacion]}</Text>
+          <View className="mb-3 h-64 overflow-hidden rounded-2xl">
+            <MapView
+              ref={mapa}
+              provider={proveedorMapa}
+              style={{ flex: 1 }}
+              initialRegion={REGION_CARMEN}
+              onPress={alTocarMapa}
+              showsUserLocation={estadoUbicacion === "lista"}
+              toolbarEnabled={false}
+            >
+              {punto ? (
+                <Marker
+                  coordinate={punto}
+                  draggable
+                  onDragEnd={(e) => {
+                    const p = e.nativeEvent.coordinate;
+                    if (dentroDeCarmen(p.latitude, p.longitude)) moverPunto(p);
+                    else {
+                      Alert.alert("Fuera de la zona", "El punto debe estar dentro de Ciudad del Carmen.");
+                      setPunto({ ...punto });
+                    }
+                  }}
+                  pinColor="#F76707"
+                />
+              ) : null}
+            </MapView>
+          </View>
+          <View className="flex-row items-center gap-2">
+            <Ionicons name="location" size={16} color={punto ? "#0B7285" : "#ADB5BD"} />
+            <Text className="flex-1 text-sm text-gray-600">
+              {punto ? (direccion ?? "Dirección aproximada no disponible") : "Aún no hay punto marcado."}
+            </Text>
+          </View>
+        </Seccion>
 
-        <Boton texto="Enviar reporte" onPress={enviar} cargando={enviando} deshabilitado={procesandoFoto} />
-        <Text className="mt-3 text-center text-xs text-gray-500">
-          Tu reporte será público. No incluyas rostros, placas ni datos personales.
-        </Text>
+        <Seccion numero={3} titulo="Tipo de problema" listo={pasos[2]!} retraso={160}>
+          {errorCategorias ? <Text className="mb-2 text-sm text-red-700">{errorCategorias}</Text> : null}
+          <View className="flex-row flex-wrap gap-y-2">
+            {categorias.map((c) => (
+              <Chip
+                key={c.id}
+                etiqueta={c.nombre}
+                color={c.color}
+                icono={iconoCategoria(c.nombre)}
+                activo={categoriaId === c.id}
+                onPress={() => setCategoriaId(c.id)}
+              />
+            ))}
+          </View>
+        </Seccion>
+
+        <Seccion numero={4} titulo="Descripción corta" listo={pasos[3]!} retraso={240}>
+          <TextInput
+            className="min-h-24 rounded-2xl border border-gray-200 bg-gray-50 p-3 text-base text-gray-900"
+            placeholder="Ej. Bache grande frente a la tienda, en el carril derecho."
+            placeholderTextColor="#9CA3AF"
+            multiline
+            maxLength={MAX_DESCRIPCION}
+            value={descripcion}
+            onChangeText={setDescripcion}
+            textAlignVertical="top"
+          />
+          <Text className={`mt-1 text-right text-xs ${descripcion.length > MAX_DESCRIPCION - 20 ? "font-bold text-orange-600" : "text-gray-400"}`}>
+            {descripcion.length}/{MAX_DESCRIPCION}
+          </Text>
+        </Seccion>
+
+        <Animated.View entering={FadeInDown.delay(320).springify()}>
+          <Boton texto="Enviar reporte" icono="paper-plane" onPress={enviar} cargando={enviando} deshabilitado={procesandoFoto} />
+          <View className="mt-3 flex-row items-center justify-center gap-1.5">
+            <Ionicons name="shield-checkmark-outline" size={14} color="#868E96" />
+            <Text className="text-center text-xs text-gray-500">
+              Tu reporte será público. No incluyas rostros, placas ni datos personales.
+            </Text>
+          </View>
+        </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
+  );
+}
+
+/** Barra de avance del formulario, se llena con una animación al completar cada paso. */
+function Progreso({ completos, total }: { completos: number; total: number }) {
+  const avance = useSharedValue(0);
+  useEffect(() => {
+    avance.value = withSpring(completos / total, { damping: 18 });
+  }, [avance, completos, total]);
+  const estilo = useAnimatedStyle(() => ({ width: `${avance.value * 100}%` }));
+  return (
+    <View className="bg-white px-4 pb-3 pt-1">
+      <View className="mb-1.5 flex-row justify-between">
+        <Text className="text-xs font-semibold text-gray-500">Tu reporte</Text>
+        <Text className="text-xs font-bold text-marca">
+          {completos} de {total} pasos
+        </Text>
+      </View>
+      <View className="h-2 overflow-hidden rounded-full bg-gray-100">
+        <Animated.View style={[{ height: "100%", borderRadius: 999, overflow: "hidden" }, estilo]}>
+          <LinearGradient colors={["#0FA3B1", "#F76707"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1 }} />
+        </Animated.View>
+      </View>
+    </View>
+  );
+}
+
+function Seccion({
+  numero,
+  titulo,
+  listo,
+  retraso,
+  children,
+}: {
+  numero: number;
+  titulo: string;
+  listo: boolean;
+  retraso: number;
+  children: ReactNode;
+}) {
+  return (
+    <Animated.View
+      entering={FadeInDown.delay(retraso).springify().damping(16)}
+      className="mb-4 rounded-3xl bg-white p-4"
+      style={{ shadowColor: "#000", shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 }}
+    >
+      <View className="mb-3 flex-row items-center gap-3">
+        {listo ? (
+          <Animated.View entering={ZoomIn.springify()} className="h-8 w-8 items-center justify-center rounded-full bg-green-500">
+            <Ionicons name="checkmark" size={20} color="#fff" />
+          </Animated.View>
+        ) : (
+          <LinearGradient
+            colors={["#0FA3B1", "#0B7285"]}
+            style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" }}
+          >
+            <Text className="text-sm font-extrabold text-white">{numero}</Text>
+          </LinearGradient>
+        )}
+        <Text className="text-base font-extrabold text-gray-900">{titulo}</Text>
+      </View>
+      {children}
+    </Animated.View>
   );
 }

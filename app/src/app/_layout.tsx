@@ -1,4 +1,5 @@
 import "../global.css";
+import "@/lib/estilos";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
@@ -16,7 +17,9 @@ export default function Layout() {
       <Stack
         screenOptions={{
           headerTintColor: "#0B7285",
-          headerTitleStyle: { color: "#111827" },
+          headerTitleStyle: { color: "#111827", fontWeight: "800" },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: "#F9FAFB" },
           headerBackTitle: "Atrás",
         }}
       >

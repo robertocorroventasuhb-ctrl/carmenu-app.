@@ -5,8 +5,9 @@ import type { Estado } from "@/lib/tipos";
 export function EstadoEtiqueta({ estado }: { estado: Estado }) {
   const e = infoEstado(estado);
   return (
-    <View className="self-start rounded-full px-2.5 py-0.5" style={{ backgroundColor: e.fondo }}>
-      <Text className="text-xs font-semibold" style={{ color: e.color }}>
+    <View className="flex-row items-center self-start rounded-full px-2.5 py-1" style={{ backgroundColor: e.fondo }}>
+      <View className="mr-1.5 h-1.5 w-1.5 rounded-full" style={{ backgroundColor: e.color }} />
+      <Text className="text-xs font-bold" style={{ color: e.color }}>
         {e.etiqueta}
       </Text>
     </View>
