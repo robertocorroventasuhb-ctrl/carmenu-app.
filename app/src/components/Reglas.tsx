@@ -50,9 +50,8 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
         <SafeAreaView edges={["top"]}>
           <View className="items-center px-6 pb-10 pt-2">
             <Animated.View entering={ZoomIn.springify().damping(12)} className="mb-2 flex-row items-end">
-              <Mascota alto={150} />
-              <Animated.View entering={ZoomIn.delay(450).springify().damping(8)} className="mb-20 ml-1">
-                <View className="rounded-3xl rounded-bl-none border-4 px-4 py-2.5" style={{ backgroundColor: "#FFFFFF", borderColor: "#FFD60A" }}>
+              <Animated.View entering={ZoomIn.delay(450).springify().damping(8)} className="mb-28 mr-1">
+                <View className="rounded-3xl rounded-br-none border-4 px-4 py-2.5" style={{ backgroundColor: "#FFFFFF", borderColor: "#FFD60A" }}>
                   <Text className="text-lg font-extrabold" style={{ color: "#5B11A8" }}>
                     Buenaaaaas
                   </Text>
@@ -61,6 +60,7 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
                   </Text>
                 </View>
               </Animated.View>
+              <Mascota alto={160} pose="grito" />
             </Animated.View>
             <Animated.View entering={FadeInDown.delay(80)}>
               <Text className="text-center text-2xl font-extrabold text-white">Bienvenido a {NOMBRE_APP}</Text>

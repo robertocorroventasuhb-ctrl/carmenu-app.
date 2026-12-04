@@ -8,6 +8,7 @@ const POSES = {
   saludo: { imagen: require("../../assets/mascota.png"), proporcion: 321 / 600 },
   pulgar: { imagen: require("../../assets/mascota-pulgar.png"), proporcion: 364 / 600 },
   susto: { imagen: require("../../assets/mascota-susto.png"), proporcion: 397 / 600 },
+  grito: { imagen: require("../../assets/mascota-grito.png"), proporcion: 428 / 600 },
 };
 export type PoseMascota = keyof typeof POSES;
 
