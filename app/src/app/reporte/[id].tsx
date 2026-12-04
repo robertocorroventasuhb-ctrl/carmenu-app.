@@ -17,6 +17,7 @@ import Animated, {
 import { Boton } from "@/components/Boton";
 import { IconoCategoria } from "@/components/CategoriaEtiqueta";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { SinConexion } from "@/components/SinConexion";
 import { Tocable, vibrar } from "@/components/Tocable";
 import { enviarAviso, obtenerReporte, votar } from "@/lib/api";
 import { fecha, folio } from "@/lib/formato";
@@ -57,18 +58,19 @@ export default function DetalleReporte() {
     }
   }
 
+  const [intento, setIntento] = useState(0);
   useEffect(() => {
     if (!id) return;
+    setError(null);
     obtenerReporte(id)
       .then(setReporte)
       .catch((e: Error) => setError(e.message));
-  }, [id]);
+  }, [id, intento]);
 
   if (error) {
     return (
-      <View className="flex-1 items-center justify-center bg-gray-50 p-6">
-        <Ionicons name="cloud-offline-outline" size={48} color="#9CA3AF" />
-        <Text className="mt-3 text-center text-gray-700">{error}</Text>
+      <View className="flex-1 justify-center bg-gray-50">
+        <SinConexion mensaje={error} onReintentar={() => setIntento((n) => n + 1)} />
       </View>
     );
   }

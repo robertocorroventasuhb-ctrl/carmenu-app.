@@ -9,6 +9,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Contador } from "@/components/Contador";
 import { Mascota } from "@/components/Mascota";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { AvisoSinConexion } from "@/components/SinConexion";
 import { Tocable } from "@/components/Tocable";
 import { obtenerEstadisticas, obtenerReportes } from "@/lib/api";
 import { ilustracionCategoria } from "@/lib/categoriaIlustracion";
@@ -23,11 +24,15 @@ export default function Inicio() {
   const [stats, setStats] = useState<Estadisticas | null>(null);
   const [recientes, setRecientes] = useState<Reporte[]>([]);
   const [refrescando, setRefrescando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
+    setError(null);
     await Promise.all([
       obtenerEstadisticas().then(setStats).catch(() => {}),
-      obtenerReportes({}).then((r) => setRecientes(r.reportes.slice(0, 6))).catch(() => {}),
+      obtenerReportes({})
+        .then((r) => setRecientes(r.reportes.slice(0, 6)))
+        .catch((e: Error) => setError(e.message)),
     ]);
   }, []);
 
@@ -151,6 +156,12 @@ export default function Inicio() {
             </LinearGradient>
           </Tocable>
         </Animated.View>
+
+        {error ? (
+          <View className="mx-4 mt-4">
+            <AvisoSinConexion mensaje={error} onReintentar={cargar} />
+          </View>
+        ) : null}
 
         {/* Lo más reciente */}
         {recientes.length ? (

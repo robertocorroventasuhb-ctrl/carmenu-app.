@@ -10,6 +10,7 @@ import { IconoCategoria } from "@/components/CategoriaEtiqueta";
 import { Chip } from "@/components/Chip";
 import { MascotaCara } from "@/components/Mascota";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { AvisoSinConexion, SinConexion } from "@/components/SinConexion";
 import { Tocable } from "@/components/Tocable";
 import { Votos } from "@/components/Votos";
 import { obtenerReportes } from "@/lib/api";
@@ -135,10 +136,14 @@ export default function Lista() {
         }
         ListEmptyComponent={
           cargando ? undefined : (
-            <View className="items-center p-10">
-              {error ? <Ionicons name="cloud-offline-outline" size={48} color="#9CA3AF" /> : <MascotaCara tam={96} />}
-              <Text className="mt-3 text-center text-gray-600">{error ?? "¡Nada por aquí! Todavía no hay reportes con estos filtros."}</Text>
-            </View>
+            error ? (
+              <SinConexion mensaje={error} onReintentar={() => cargarPrimera()} />
+            ) : (
+              <View className="items-center p-10">
+                <MascotaCara tam={96} />
+                <Text className="mt-3 text-center text-gray-600">¡Nada por aquí! Todavía no hay reportes con estos filtros.</Text>
+              </View>
+            )
           )
         }
         ListFooterComponent={
@@ -147,9 +152,9 @@ export default function Lista() {
               <ActivityIndicator color="#8E1AAE" />
             </View>
           ) : error && reportes.length ? (
-            <Tocable onPress={cargarMas} className="p-4">
-              <Text className="text-center text-sm text-red-700">{error} Toca para reintentar.</Text>
-            </Tocable>
+            <View className="py-3">
+              <AvisoSinConexion mensaje={error} onReintentar={cargarMas} />
+            </View>
           ) : undefined
         }
       />

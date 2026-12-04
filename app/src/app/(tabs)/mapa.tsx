@@ -18,6 +18,7 @@ import Animated, {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CategoriaEtiqueta } from "@/components/CategoriaEtiqueta";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { AvisoSinConexion } from "@/components/SinConexion";
 import { Tocable } from "@/components/Tocable";
 import { Votos } from "@/components/Votos";
 import { obtenerReportesMapa } from "@/lib/api";
@@ -99,10 +100,9 @@ export default function Mapa() {
           </LinearGradient>
         </Animated.View>
         {error ? (
-          <Tocable onPress={cargar} className="mx-4 mt-2 flex-row items-center gap-2 rounded-2xl bg-red-50 px-4 py-3">
-            <Ionicons name="refresh" size={16} color="#C92A2A" />
-            <Text className="flex-1 text-sm text-red-800">{error} Toca para reintentar.</Text>
-          </Tocable>
+          <View className="mx-4 mt-2">
+            <AvisoSinConexion mensaje={error} onReintentar={cargar} />
+          </View>
         ) : null}
       </SafeAreaView>
 
