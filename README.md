@@ -41,6 +41,7 @@ Variables de `api/.env`:
 | `R2_PUBLIC_URL` | URL pública del bucket, sin `/` al final. Es la que se guarda en `foto_url`. |
 | `RESPONSABLE_NOMBRE`, `RESPONSABLE_DOMICILIO`, `CONTACTO_CORREO` | Datos del responsable que aparecen en `/privacidad` y `/terminos`. Mientras falten se ven en amarillo como `[PENDIENTE: ...]`. Esas páginas se generan al desplegar: si cambias estas variables, vuelve a desplegar. |
 | `AVISO_REVISADO` | Pon `si` cuando un abogado haya revisado el aviso y las reglas; quita la franja de "Borrador". |
+| `PANEL_CODIGO_INICIAL` | Código de un solo uso para crear la primera cuenta del panel desde el navegador. |
 | `CRON_SECRET` | Secreto de la tarea diaria de limpieza (`openssl rand -hex 32`). Vercel lo manda solo a la tarea. |
 
 Para probar en tu computadora sin Neon puedes usar un Postgres local: si `DATABASE_URL` apunta a
@@ -74,8 +75,10 @@ Página web privada para el equipo. Ahí se ve la lista "Por revisar" (reportes 
 ocultos automáticamente), se oculta, se vuelve a publicar o se borra un reporte, se cambia su estado
 y se ve la bitácora de quién hizo qué.
 
-1. Crea la primera cuenta de administrador (te pide la contraseña, mínimo 12 caracteres):
-   `cd api && npm run panel:admin -- roberto "Roberto"` (con `DATABASE_URL` de producción en `api/.env`).
+1. Crea la primera cuenta de administrador: entra a `/panel` recién desplegado y te lleva a
+   **Crear la cuenta de administrador**. Pide el código que pusiste en la variable `PANEL_CODIGO_INICIAL`.
+   La página solo funciona mientras no exista ninguna cuenta. (También se puede desde la terminal:
+   `cd api && npm run panel:admin -- roberto "Roberto"` con `DATABASE_URL` de producción en `api/.env`.)
 2. Entra a `https://TU-PROYECTO.vercel.app/panel`.
 3. En **Moderadores** agrega a las demás personas. Cada quien puede cambiar su contraseña en **Mi cuenta**.
    Un administrador puede desactivar cuentas o ponerles una contraseña nueva.
@@ -104,7 +107,9 @@ pon `activa = false`. No hace falta tocar el código.
 2. Agrega las mismas variables de entorno de `api/.env`.
 3. Despliega. El aviso de privacidad quedará en `https://TU-PROYECTO.vercel.app/privacidad`
    (es la dirección que piden Google Play y App Store) y las reglas de uso en `/terminos`.
-4. Cada vez que cambie el esquema: `npm run db:generate` y luego `npm run db:migrate` contra la base de producción.
+4. Las migraciones corren solas en cada despliegue de Vercel (script `vercel-build`). Usa
+   `DATABASE_URL_UNPOOLED` si existe (la integración de Neon en Vercel la crea) y si no `DATABASE_URL`.
+   Si cambias el esquema, corre `npm run db:generate` y sube el archivo nuevo de `api/drizzle/`.
 
 ## 2. Correr la app en local
 
