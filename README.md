@@ -79,6 +79,10 @@ y se ve la bitácora de quién hizo qué.
 2. Entra a `https://TU-PROYECTO.vercel.app/panel`.
 3. En **Moderadores** agrega a las demás personas. Cada quien puede cambiar su contraseña en **Mi cuenta**.
    Un administrador puede desactivar cuentas o ponerles una contraseña nueva.
+4. **Acceso directo:** el panel se puede instalar como app, con el ícono de la mascota.
+   - Android (Chrome): abre el panel, menú ⋮ → **Agregar a pantalla principal** o **Instalar app**.
+   - iPhone (Safari): abre el panel, botón Compartir → **Agregar a inicio**.
+   - Computadora (Chrome o Edge): abre el panel y toca el ícono de instalar en la barra de direcciones.
 
 Reglas automáticas:
 - **Ocultar solo:** si 3 teléfonos distintos avisan que un reporte es inapropiado, se oculta hasta que

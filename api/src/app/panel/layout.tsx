@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { NOMBRE_APP } from "@/lib/legal";
@@ -9,7 +9,13 @@ import "./panel.css";
 export const metadata: Metadata = {
   title: `Panel de moderación · ${NOMBRE_APP}`,
   robots: { index: false, follow: false },
+  // Permite "Agregar a pantalla de inicio" (teléfono) o "Instalar" (compu) como acceso directo.
+  manifest: "/panel/manifest.webmanifest",
+  icons: { icon: "/panel/icono-192.png", apple: "/panel/icono-apple.png" },
+  appleWebApp: { capable: true, title: "Moderación", statusBarStyle: "black-translucent" },
 };
+
+export const viewport: Viewport = { themeColor: "#5B11A8" };
 
 export const dynamic = "force-dynamic";
 
