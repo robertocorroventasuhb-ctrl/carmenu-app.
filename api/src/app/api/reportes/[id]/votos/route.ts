@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { reportes, votos } from "@/db/schema";
+import { votos } from "@/db/schema";
 import { huellaDe } from "@/lib/huella";
+import { existePublico } from "@/lib/moderacion";
 import { error, errorInterno } from "@/lib/respuestas";
 import { esquemaUuid } from "@/lib/validacion";
 
@@ -18,8 +19,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     const huella = huellaDe(req);
     if (!huella) return error(400, "Falta el identificador de la app.", "sin_dispositivo");
 
-    const [existe] = await db().select({ id: reportes.id }).from(reportes).where(eq(reportes.id, id));
-    if (!existe) return error(404, "No encontramos ese reporte.", "no_existe");
+    if (!(await existePublico(id))) return error(404, "Este reporte no existe o está en revisión.", "no_existe");
 
     await db()
       .insert(votos)

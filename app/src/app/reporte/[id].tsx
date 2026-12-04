@@ -167,6 +167,7 @@ export default function DetalleReporte() {
             <Text className="flex-1 text-sm font-medium text-gray-800">
               {reporte.direccionAproximada ?? "Dirección aproximada no disponible"}
             </Text>
+            <Text className="text-xs text-gray-400">±30 m</Text>
           </View>
           <View className="h-44">
             <MapView
@@ -205,12 +206,17 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
     setEnviando(true);
     try {
       const texto = detalle.trim() ? `${motivo}: ${detalle.trim()}` : motivo;
-      await enviarAviso(reporteId, texto.slice(0, 500));
+      const r = await enviarAviso(reporteId, texto.slice(0, 500));
       onCerrar();
       setMotivo(null);
       setDetalle("");
       vibrar("exito");
-      Alert.alert("Gracias por avisarnos", "Revisaremos este reporte.");
+      Alert.alert(
+        "Gracias por avisarnos",
+        r.yaAvisaste
+          ? "Ya habías avisado sobre este reporte. Lo revisaremos."
+          : "Lo revisaremos. Si varias personas avisan, el reporte se oculta hasta que lo revisemos.",
+      );
     } catch (e) {
       Alert.alert("No se pudo enviar", (e as Error).message);
     } finally {
@@ -227,7 +233,7 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
             <Ionicons name="flag" size={20} color="#C92A2A" />
             <Text className="text-lg font-extrabold text-gray-900">Reportar contenido inapropiado</Text>
           </View>
-          <Text className="mb-4 text-sm text-gray-600">Revisaremos el reporte a mano.</Text>
+          <Text className="mb-4 text-sm text-gray-600">Lo revisa una persona del equipo. Si 3 teléfonos avisan, se oculta mientras tanto.</Text>
           {MOTIVOS.map((m) => {
             const activo = motivo === m;
             return (

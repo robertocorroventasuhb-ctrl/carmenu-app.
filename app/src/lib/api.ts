@@ -87,7 +87,7 @@ export function votar(reporteId: string) {
 }
 
 export function enviarAviso(reporteId: string, motivo: string) {
-  return pedir<{ ok: true }>(`/api/reportes/${encodeURIComponent(reporteId)}/avisos`, {
+  return pedir<{ ok: true; yaAvisaste?: boolean }>(`/api/reportes/${encodeURIComponent(reporteId)}/avisos`, {
     method: "POST",
     body: JSON.stringify({ motivo }),
   });

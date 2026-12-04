@@ -2,14 +2,14 @@ import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { categorias, reportes, votos } from "@/db/schema";
-import { camposPublicos } from "@/lib/consultas";
+import { camposPublicos, esPublico } from "@/lib/consultas";
 import { huellaDe } from "@/lib/huella";
 import { error, errorInterno } from "@/lib/respuestas";
 import { esquemaUuid } from "@/lib/validacion";
 
 export const dynamic = "force-dynamic";
 
-// Solo lectura: en la Etapa 1 no existe ninguna ruta pública para editar ni borrar reportes.
+// Solo lectura. Editar, ocultar o borrar se hace desde el panel de moderación (/panel).
 export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await ctx.params;
@@ -19,8 +19,8 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
       .select(camposPublicos)
       .from(reportes)
       .innerJoin(categorias, eq(reportes.categoriaId, categorias.id))
-      .where(eq(reportes.id, id));
-    if (!fila) return error(404, "No encontramos ese reporte.", "no_existe");
+      .where(and(eq(reportes.id, id), esPublico));
+    if (!fila) return error(404, "Este reporte no existe o está en revisión.", "no_existe");
 
     // ¿Este teléfono ya votó por el reporte?
     const huella = huellaDe(req);

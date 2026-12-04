@@ -22,8 +22,8 @@ export async function direccionAproximada(p: Punto): Promise<string | null> {
   try {
     const [d] = await Location.reverseGeocodeAsync(p);
     if (!d) return null;
-    const calle = [d.street, d.streetNumber].filter(Boolean).join(" ");
-    const partes = [calle, d.district, d.city].filter((x): x is string => !!x && x.trim() !== "");
+    // Sin número de casa: la dirección es pública y no debe ser más exacta que el punto redondeado del mapa.
+    const partes = [d.street, d.district, d.city].filter((x): x is string => !!x && x.trim() !== "");
     const unicas = partes.filter((x, i) => partes.indexOf(x) === i);
     return unicas.length ? unicas.join(", ").slice(0, 300) : null;
   } catch {

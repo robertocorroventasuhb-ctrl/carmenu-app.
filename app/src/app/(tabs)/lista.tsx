@@ -3,7 +3,7 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Alert, FlatList, RefreshControl, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconoCategoria } from "@/components/CategoriaEtiqueta";
@@ -13,6 +13,7 @@ import { Tocable } from "@/components/Tocable";
 import { Votos } from "@/components/Votos";
 import { obtenerReportes } from "@/lib/api";
 import { iconoCategoria } from "@/lib/categoriaIcono";
+import { abrir, URL_PRIVACIDAD, URL_REGLAS } from "@/lib/reglas";
 import { ESTADOS, fechaCorta } from "@/lib/formato";
 import type { Estado, Reporte } from "@/lib/tipos";
 import { useCategorias } from "@/lib/useCategorias";
@@ -75,9 +76,19 @@ export default function Lista() {
     <View className="flex-1 bg-gray-50">
       <LinearGradient colors={["#0FA3B1", "#0B7285"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
         <SafeAreaView edges={["top"]}>
-          <View className="px-4 pb-4 pt-3">
-            <Text className="text-2xl font-extrabold text-white">Reportes recientes</Text>
-            <Text className="text-sm text-white/85">Lo que la gente está viendo en Ciudad del Carmen</Text>
+          <View className="flex-row items-start px-4 pb-4 pt-3">
+            <View className="flex-1">
+              <Text className="text-2xl font-extrabold text-white">Reportes recientes</Text>
+              <Text className="text-sm text-white/85">Lo que la gente está viendo en Ciudad del Carmen</Text>
+            </View>
+            <Tocable
+              onPress={mostrarInfo}
+              accessibilityRole="button"
+              accessibilityLabel="Privacidad y reglas de uso"
+              className="h-10 w-10 items-center justify-center rounded-full bg-white/20"
+            >
+              <Ionicons name="shield-checkmark-outline" size={22} color="#fff" />
+            </Tocable>
           </View>
         </SafeAreaView>
       </LinearGradient>
@@ -182,4 +193,12 @@ function Fila({ reporte, indice }: { reporte: Reporte; indice: number }) {
       </Tocable>
     </Animated.View>
   );
+}
+
+function mostrarInfo() {
+  Alert.alert("Privacidad y reglas", "CarmenU no pide tu nombre ni cuenta. Consulta cómo cuidamos tus datos y las reglas de uso.", [
+    { text: "Aviso de privacidad", onPress: () => abrir(URL_PRIVACIDAD) },
+    { text: "Reglas de uso", onPress: () => abrir(URL_REGLAS) },
+    { text: "Cerrar", style: "cancel" },
+  ]);
 }

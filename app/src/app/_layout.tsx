@@ -2,14 +2,35 @@ import "../global.css";
 import "@/lib/estilos";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Reglas } from "@/components/Reglas";
 import { idDispositivo } from "@/lib/dispositivo";
+import { aceptarReglas, reglasAceptadas } from "@/lib/reglas";
 
 export default function Layout() {
+  // null = todavía no sabemos; false = hay que mostrar las reglas.
+  const [aceptadas, setAceptadas] = useState<boolean | null>(null);
+
   useEffect(() => {
     // Genera el identificador anónimo la primera vez que se abre la app.
     idDispositivo().catch(() => {});
+    reglasAceptadas().then(setAceptadas);
   }, []);
+
+  if (aceptadas === null) return <StatusBar style="light" />;
+  if (!aceptadas) {
+    return (
+      <>
+        <StatusBar style="light" />
+        <Reglas
+          onAceptar={async () => {
+            await aceptarReglas();
+            setAceptadas(true);
+          }}
+        />
+      </>
+    );
+  }
 
   return (
     <>

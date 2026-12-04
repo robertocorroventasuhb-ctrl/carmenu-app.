@@ -1,4 +1,4 @@
-# CarmenU · Reportes ciudadanos (Etapa 1)
+# CarmenU · Reportes ciudadanos
 
 App móvil para que la gente de Ciudad del Carmen, Campeche, reporte problemas de obra pública
 (baches, postes caídos, fugas de agua, alumbrado descompuesto) con foto y ubicación en un mapa.
@@ -7,7 +7,7 @@ La carpeta tiene dos proyectos:
 
 | Carpeta | Qué es |
 | --- | --- |
-| `api/` | Servidor en Next.js (solo rutas `/api` y la página `/privacidad`), con Drizzle y Postgres en Neon. Se despliega en Vercel. |
+| `api/` | Servidor en Next.js: rutas `/api`, el panel de moderación (`/panel`), el aviso de privacidad (`/privacidad`) y las reglas de uso (`/terminos`). Usa Drizzle y Postgres en Neon. Se despliega en Vercel. |
 | `app/` | App móvil en Expo (React Native, TypeScript, Expo Router y NativeWind) para Android y iPhone. |
 
 ## Lo que necesitas
@@ -39,7 +39,12 @@ Variables de `api/.env`:
 | `HUELLA_SAL` | Texto largo y aleatorio para calcular los hashes del dispositivo y la IP. Genera uno con `openssl rand -hex 32`. |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Acceso a Cloudflare R2. |
 | `R2_PUBLIC_URL` | URL pública del bucket, sin `/` al final. Es la que se guarda en `foto_url`. |
-| `CONTACTO_CORREO` | Opcional. Correo que aparece en `/privacidad`. |
+| `RESPONSABLE_NOMBRE`, `RESPONSABLE_DOMICILIO`, `CONTACTO_CORREO` | Datos del responsable que aparecen en `/privacidad` y `/terminos`. Mientras falten se ven en amarillo como `[PENDIENTE: ...]`. Esas páginas se generan al desplegar: si cambias estas variables, vuelve a desplegar. |
+| `AVISO_REVISADO` | Pon `si` cuando un abogado haya revisado el aviso y las reglas; quita la franja de "Borrador". |
+| `CRON_SECRET` | Secreto de la tarea diaria de limpieza (`openssl rand -hex 32`). Vercel lo manda solo a la tarea. |
+
+Para probar en tu computadora sin Neon puedes usar un Postgres local: si `DATABASE_URL` apunta a
+`localhost`, la API se conecta con el controlador normal de Postgres en vez del de Neon.
 
 Comprueba que funciona abriendo <http://localhost:3000/api/categorias> y <http://localhost:3000/privacidad>.
 
@@ -56,24 +61,44 @@ Comprueba que funciona abriendo <http://localhost:3000/api/categorias> y <http:/
 | POST | `/api/reportes/:id/avisos` | Guarda un aviso de contenido inapropiado. |
 | POST | `/api/reportes/:id/votos` | Registra el voto de este teléfono para subir la prioridad (uno por teléfono por reporte). |
 
-No existe ninguna ruta para editar o borrar reportes ni para cambiar su estado; cualquier `PUT`,
-`PATCH` o `DELETE` responde 405.
+| GET | `/api/tareas/limpieza` | Tarea diaria (Vercel Cron, ver `api/vercel.json`): borra los hashes de más de 90 días. Pide `CRON_SECRET`. |
 
-### Categorías y moderación
+La API pública no tiene rutas para editar, ocultar o borrar reportes; eso se hace solo desde el panel.
+Las rutas públicas solo devuelven reportes con `visibilidad = 'publico'` y con la ubicación redondeada
+a unos 28 m (cuadrícula de 0.00025°). El punto exacto solo se ve en el panel.
 
-- Para agregar una categoría, inserta una fila en `categorias` (nombre y color en hex). Para quitarla,
-  pon `activa = false`. No hace falta tocar el código.
-- Los avisos de contenido inapropiado quedan en la tabla `avisos_contenido`. Para revisarlos:
-  `SELECT * FROM avisos_contenido ORDER BY creado_en DESC;` (desde el editor SQL de Neon).
-- Para cambiar el estado de un reporte en esta etapa, hazlo a mano en Neon:
-  `UPDATE reportes SET estado = 'en_proceso' WHERE id = '...';`
+### Panel de moderación (`/panel`)
+
+Página web privada para el equipo. Ahí se ve la lista "Por revisar" (reportes con avisos nuevos u
+ocultos automáticamente), se oculta, se vuelve a publicar o se borra un reporte, se cambia su estado
+y se ve la bitácora de quién hizo qué.
+
+1. Crea la primera cuenta de administrador (te pide la contraseña, mínimo 12 caracteres):
+   `cd api && npm run panel:admin -- roberto "Roberto"` (con `DATABASE_URL` de producción en `api/.env`).
+2. Entra a `https://TU-PROYECTO.vercel.app/panel`.
+3. En **Moderadores** agrega a las demás personas. Cada quien puede cambiar su contraseña en **Mi cuenta**.
+   Un administrador puede desactivar cuentas o ponerles una contraseña nueva.
+
+Reglas automáticas:
+- **Ocultar solo:** si 3 teléfonos distintos avisan que un reporte es inapropiado, se oculta hasta que
+  alguien lo revise. Al volver a publicarlo, los avisos anteriores quedan como revisados y hacen falta
+  3 avisos nuevos para que se oculte otra vez.
+- **Límite de avisos:** un aviso por teléfono por reporte, y máximo 10 avisos al día por teléfono
+  (40 por red).
+- **Entrada al panel:** tras 5 intentos fallidos desde la misma red (o 10 para el mismo usuario) en
+  15 minutos, se bloquea un rato. Las sesiones duran 12 horas.
+
+### Categorías
+
+Para agregar una categoría, inserta una fila en `categorias` (nombre y color en hex). Para quitarla,
+pon `activa = false`. No hace falta tocar el código.
 
 ### Desplegar la API en Vercel
 
 1. Importa el repositorio en Vercel y elige `api` como **Root Directory**.
 2. Agrega las mismas variables de entorno de `api/.env`.
-3. Despliega. La política de privacidad quedará en `https://TU-PROYECTO.vercel.app/privacidad`
-   (es la dirección que piden Google Play y App Store).
+3. Despliega. El aviso de privacidad quedará en `https://TU-PROYECTO.vercel.app/privacidad`
+   (es la dirección que piden Google Play y App Store) y las reglas de uso en `/terminos`.
 4. Cada vez que cambie el esquema: `npm run db:generate` y luego `npm run db:migrate` contra la base de producción.
 
 ## 2. Correr la app en local
@@ -124,7 +149,11 @@ npx eas-cli@latest submit --platform ios        # sube a App Store Connect / Tes
 Identificadores de la app: `com.carmenu.reportes` (Android e iPhone). Se pueden cambiar en
 `app/app.config.ts` antes de la primera publicación; después ya no.
 
-## Reglas de esta etapa
+## Seguridad: pasos que se hacen a mano
+
+Ver [SEGURIDAD.md](SEGURIDAD.md) (verificación en dos pasos, respaldos, alertas y límite de peticiones en Vercel).
+
+## Reglas de la app
 
 - Sin cuentas: no se pide nombre, teléfono ni correo.
 - Votos: cada teléfono puede votar una vez por reporte ("Yo también lo veo") para subir su prioridad.
@@ -138,3 +167,6 @@ Identificadores de la app: `com.carmenu.reportes` (Android e iPhone). Se pueden 
   sea JPEG, PNG o WebP.
 - La latitud y la longitud deben caer en el rectángulo 18.5 a 18.8 N y 92.0 a 91.6 O.
 - La descripción se muestra como texto plano (nunca se interpreta como HTML).
+- La primera vez que se abre, la app muestra las reglas de uso y hay que tocar "Acepto". Si cambias las
+  reglas o el aviso de fondo, sube `VERSION_REGLAS` en `app/src/lib/reglas.ts` para que se vuelvan a pedir.
+- La dirección aproximada no incluye el número de casa.

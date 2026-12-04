@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { categorias, reportes } from "@/db/schema";
-import { camposPublicos } from "@/lib/consultas";
+import { camposPublicos, esPublico } from "@/lib/consultas";
 import { errorInterno } from "@/lib/respuestas";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +16,7 @@ export async function GET() {
       .select(camposPublicos)
       .from(reportes)
       .innerJoin(categorias, eq(reportes.categoriaId, categorias.id))
+      .where(esPublico)
       .orderBy(desc(reportes.creadoEn))
       .limit(MAX_PUNTOS);
     return NextResponse.json({ reportes: filas });
