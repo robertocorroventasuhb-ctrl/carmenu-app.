@@ -62,12 +62,12 @@ export default function Recibido() {
               <Confeti key={i} color={COLORES[i % COLORES.length]!} x={(i * 37) % 96} retraso={(i % 6) * 90} />
             ))}
             <View className="flex-row items-end">
-              <Mascota alto={160} />
-              <Animated.View entering={ZoomIn.delay(250).springify().damping(9)} style={[estiloLatido, { marginLeft: -10, marginBottom: 90 }]}>
+              <Animated.View entering={ZoomIn.delay(250).springify().damping(9)} style={[estiloLatido, { marginRight: -6, marginBottom: 70, zIndex: 1 }]}>
                 <View className="h-16 w-16 items-center justify-center rounded-full border-4 border-white" style={{ backgroundColor: C.amarillo }}>
                   <Ionicons name="checkmark" size={38} color={C.moradoProfundo} />
                 </View>
               </Animated.View>
+              <Mascota alto={160} pose="pulgar" />
             </View>
             <Animated.View entering={FadeInDown.delay(200)}>
               <Text className="mt-4 text-center text-3xl font-extrabold text-white">¡Reporte recibido!</Text>

@@ -3,11 +3,26 @@ import { useEffect } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 
-// Proporción de la imagen de cuerpo completo (ancho / alto).
-const PROPORCION = 321 / 600;
+// Poses de cuerpo completo, con su proporción (ancho / alto).
+const POSES = {
+  saludo: { imagen: require("../../assets/mascota.png"), proporcion: 321 / 600 },
+  pulgar: { imagen: require("../../assets/mascota-pulgar.png"), proporcion: 364 / 600 },
+};
+export type PoseMascota = keyof typeof POSES;
 
 /** La mascota de cuerpo completo, con un vaivén suave para que se vea viva. */
-export function Mascota({ alto = 160, flotar = true, style }: { alto?: number; flotar?: boolean; style?: StyleProp<ViewStyle> }) {
+export function Mascota({
+  alto = 160,
+  pose = "saludo",
+  flotar = true,
+  style,
+}: {
+  alto?: number;
+  pose?: PoseMascota;
+  flotar?: boolean;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const { imagen, proporcion } = POSES[pose];
   const y = useSharedValue(0);
   useEffect(() => {
     if (!flotar) return;
@@ -23,7 +38,7 @@ export function Mascota({ alto = 160, flotar = true, style }: { alto?: number; f
   const estilo = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   return (
     <Animated.View style={[estilo, style]} accessible accessibilityLabel="Mascota de la app" pointerEvents="none">
-      <Image source={require("../../assets/mascota.png")} style={{ width: alto * PROPORCION, height: alto }} contentFit="contain" />
+      <Image source={imagen} style={{ width: alto * proporcion, height: alto }} contentFit="contain" />
     </Animated.View>
   );
 }
