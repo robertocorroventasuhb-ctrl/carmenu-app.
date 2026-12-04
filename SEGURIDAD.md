@@ -43,5 +43,5 @@ Actívala con una app de autenticación (Google Authenticator, Authy o similar),
 ## 6. Panel de moderación
 
 - [ ] Cada persona del equipo con su propia cuenta (nada de cuentas compartidas).
-- [ ] Contraseñas de al menos 12 caracteres; una frase larga es lo mejor.
+- [ ] Contraseñas de al menos 8 caracteres (sin exigir símbolos); una frase larga es lo mejor.
 - [ ] Si alguien deja el equipo, desactiva su cuenta en **Moderadores** ese mismo día.

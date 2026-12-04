@@ -18,7 +18,7 @@ async function main() {
     process.exit(1);
   }
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const contrasena = process.env.PANEL_CONTRASENA ?? (await rl.question("Contraseña (mínimo 12 caracteres): "));
+  const contrasena = process.env.PANEL_CONTRASENA ?? (await rl.question("Contraseña (mínimo 8 caracteres): "));
   rl.close();
   const problema = problemaContrasena(contrasena);
   if (problema) {
