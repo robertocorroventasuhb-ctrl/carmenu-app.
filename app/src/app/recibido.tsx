@@ -16,6 +16,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Boton } from "@/components/Boton";
+import { Mascota } from "@/components/Mascota";
 import { folio as formatoFolio } from "@/lib/formato";
 import { C, DEGRADADO } from "@/lib/marca";
 
@@ -56,15 +57,18 @@ export default function Recibido() {
     <View className="flex-1" style={{ backgroundColor: C.fondo }}>
       <LinearGradient colors={DEGRADADO} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
         <SafeAreaView edges={["top"]}>
-          <View className="items-center overflow-hidden px-6 pb-14 pt-8">
+          <View className="items-center overflow-hidden px-6 pb-14 pt-3">
             {Array.from({ length: 18 }, (_, i) => (
               <Confeti key={i} color={COLORES[i % COLORES.length]!} x={(i * 37) % 96} retraso={(i % 6) * 90} />
             ))}
-            <Animated.View entering={ZoomIn.springify().damping(9)} style={estiloLatido}>
-              <View className="h-24 w-24 items-center justify-center rounded-full" style={{ backgroundColor: C.amarillo }}>
-                <Ionicons name="checkmark" size={58} color={C.moradoProfundo} />
-              </View>
-            </Animated.View>
+            <View className="flex-row items-end">
+              <Mascota alto={160} />
+              <Animated.View entering={ZoomIn.delay(250).springify().damping(9)} style={[estiloLatido, { marginLeft: -10, marginBottom: 90 }]}>
+                <View className="h-16 w-16 items-center justify-center rounded-full border-4 border-white" style={{ backgroundColor: C.amarillo }}>
+                  <Ionicons name="checkmark" size={38} color={C.moradoProfundo} />
+                </View>
+              </Animated.View>
+            </View>
             <Animated.View entering={FadeInDown.delay(200)}>
               <Text className="mt-4 text-center text-3xl font-extrabold text-white">¡Reporte recibido!</Text>
             </Animated.View>

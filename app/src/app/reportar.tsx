@@ -18,13 +18,12 @@ import {
 } from "react-native";
 import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE, type MapPressEvent } from "react-native-maps";
 import { Boton } from "@/components/Boton";
-import { Chip } from "@/components/Chip";
-import { vibrar } from "@/components/Tocable";
+import { Tocable, vibrar } from "@/components/Tocable";
 import { crearReporte, ErrorApi } from "@/lib/api";
 import { dentroDeCarmen, MAX_DESCRIPCION, REGION_CARMEN } from "@/lib/config";
 import { ErrorFoto, prepararFoto, subirFoto, type FotoLista } from "@/lib/foto";
 import { direccionAproximada, ubicacionActual, type Punto } from "@/lib/ubicacion";
-import { iconoCategoria } from "@/lib/categoriaIcono";
+import { ilustracionCategoria } from "@/lib/categoriaIlustracion";
 import { useCategorias } from "@/lib/useCategorias";
 
 const proveedorMapa = Platform.OS === "android" ? PROVIDER_GOOGLE : PROVIDER_DEFAULT;
@@ -239,17 +238,42 @@ export default function Reportar() {
 
         <Seccion numero={3} titulo="Tipo de problema" listo={pasos[2]!} retraso={160}>
           {errorCategorias ? <Text className="mb-2 text-sm text-red-700">{errorCategorias}</Text> : null}
-          <View className="flex-row flex-wrap gap-y-2">
-            {categorias.map((c) => (
-              <Chip
-                key={c.id}
-                etiqueta={c.nombre}
-                color={c.color}
-                icono={iconoCategoria(c.nombre)}
-                activo={categoriaId === c.id}
-                onPress={() => setCategoriaId(c.id)}
-              />
-            ))}
+          <View className="-mx-1 flex-row flex-wrap">
+            {categorias.map((c) => {
+              const activo = categoriaId === c.id;
+              return (
+                <View key={c.id} style={{ width: "33.33%", padding: 4 }}>
+                  <Tocable
+                    onPress={() => setCategoriaId(c.id)}
+                    escala={0.92}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: activo }}
+                    accessibilityLabel={c.nombre}
+                    className="items-center rounded-2xl p-2"
+                    style={{
+                      backgroundColor: activo ? c.color : "#FFFFFF",
+                      borderWidth: 2,
+                      borderColor: activo ? c.color : "#EEE6F5",
+                      shadowColor: c.color,
+                      shadowOpacity: activo ? 0.35 : 0,
+                      shadowRadius: 8,
+                      shadowOffset: { width: 0, height: 3 },
+                      elevation: activo ? 4 : 0,
+                    }}
+                  >
+                    <View className="h-14 w-14 items-center justify-center rounded-xl" style={{ backgroundColor: activo ? "transparent" : c.color }}>
+                      <Image source={ilustracionCategoria(c.nombre)} style={{ width: 52, height: 52 }} contentFit="contain" />
+                    </View>
+                    <Text
+                      className={`mt-1 text-center text-xs font-extrabold leading-4 ${activo ? "text-white" : "text-gray-800"}`}
+                      numberOfLines={2}
+                    >
+                      {c.nombre}
+                    </Text>
+                  </Tocable>
+                </View>
+              );
+            })}
           </View>
         </Seccion>
 

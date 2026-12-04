@@ -8,6 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { NOMBRE_APP } from "@/lib/marca";
 import { abrir, URL_PRIVACIDAD, URL_REGLAS } from "@/lib/reglas";
 import { Boton, DEGRADADO_MARCA } from "./Boton";
+import { Mascota } from "./Mascota";
 import { Tocable, vibrar } from "./Tocable";
 
 type Icono = ComponentProps<typeof Ionicons>["name"];
@@ -47,12 +48,19 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
     <View className="flex-1 bg-gray-50">
       <LinearGradient colors={DEGRADADO_MARCA} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
         <SafeAreaView edges={["top"]}>
-          <View className="items-center px-6 pb-10 pt-6">
-            <Animated.View
-              entering={ZoomIn.springify().damping(12)}
-              className="mb-3 h-20 w-20 items-center justify-center rounded-full bg-white/20"
-            >
-              <Ionicons name="people" size={42} color="#fff" />
+          <View className="items-center px-6 pb-10 pt-2">
+            <Animated.View entering={ZoomIn.springify().damping(12)} className="mb-2 flex-row items-end">
+              <Mascota alto={150} />
+              <Animated.View entering={ZoomIn.delay(450).springify().damping(8)} className="mb-20 ml-1">
+                <View className="rounded-3xl rounded-bl-none border-4 px-4 py-2.5" style={{ backgroundColor: "#FFFFFF", borderColor: "#FFD60A" }}>
+                  <Text className="text-lg font-extrabold" style={{ color: "#5B11A8" }}>
+                    Buenaaaaas
+                  </Text>
+                  <Text className="text-lg font-extrabold" style={{ color: "#E0218A" }}>
+                    Uuuuhh!!!
+                  </Text>
+                </View>
+              </Animated.View>
             </Animated.View>
             <Animated.View entering={FadeInDown.delay(80)}>
               <Text className="text-center text-2xl font-extrabold text-white">Bienvenido a {NOMBRE_APP}</Text>

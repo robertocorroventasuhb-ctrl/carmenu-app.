@@ -8,6 +8,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconoCategoria } from "@/components/CategoriaEtiqueta";
 import { Chip } from "@/components/Chip";
+import { MascotaCara } from "@/components/Mascota";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
 import { Tocable } from "@/components/Tocable";
 import { Votos } from "@/components/Votos";
@@ -135,8 +136,8 @@ export default function Lista() {
         ListEmptyComponent={
           cargando ? undefined : (
             <View className="items-center p-10">
-              <Ionicons name={error ? "cloud-offline-outline" : "search-outline"} size={48} color="#9CA3AF" />
-              <Text className="mt-3 text-center text-gray-600">{error ?? "Todavía no hay reportes con estos filtros."}</Text>
+              {error ? <Ionicons name="cloud-offline-outline" size={48} color="#9CA3AF" /> : <MascotaCara tam={96} />}
+              <Text className="mt-3 text-center text-gray-600">{error ?? "¡Nada por aquí! Todavía no hay reportes con estos filtros."}</Text>
             </View>
           )
         }

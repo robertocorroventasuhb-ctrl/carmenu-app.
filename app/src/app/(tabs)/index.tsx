@@ -7,10 +7,11 @@ import { RefreshControl, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown, FadeInRight } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Contador } from "@/components/Contador";
+import { Mascota } from "@/components/Mascota";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
 import { Tocable } from "@/components/Tocable";
 import { obtenerEstadisticas, obtenerReportes } from "@/lib/api";
-import { iconoCategoria } from "@/lib/categoriaIcono";
+import { ilustracionCategoria } from "@/lib/categoriaIlustracion";
 import { folio } from "@/lib/formato";
 import { C, DEGRADADO, DEGRADADO_AMARILLO, LEMA, NOMBRE_APP } from "@/lib/marca";
 import { mostrarInfoPrivacidad } from "@/lib/reglas";
@@ -82,14 +83,15 @@ export default function Inicio() {
         >
           <LinearGradient colors={[C.moradoProfundo, C.morado, C.magenta]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18 }}>
             {/* Círculos decorativos */}
-            <View style={{ position: "absolute", right: -30, top: -30, width: 130, height: 130, borderRadius: 65, backgroundColor: C.amarillo, opacity: 0.9 }} />
-            <View style={{ position: "absolute", right: 60, top: 70, width: 44, height: 44, borderRadius: 22, backgroundColor: C.cian, opacity: 0.85 }} />
-            <View style={{ position: "absolute", right: 8, top: 104, width: 18, height: 18, borderRadius: 9, backgroundColor: C.verde }} />
+            <View style={{ position: "absolute", right: -26, top: -26, width: 140, height: 140, borderRadius: 70, backgroundColor: C.amarillo, opacity: 0.95 }} />
+            <View style={{ position: "absolute", right: 112, top: 14, width: 22, height: 22, borderRadius: 11, backgroundColor: C.cian }} />
+            <View style={{ position: "absolute", right: 122, top: 86, width: 12, height: 12, borderRadius: 6, backgroundColor: C.verde }} />
+            <Mascota alto={126} style={{ position: "absolute", right: 10, top: 6 }} />
 
-            <Text className="text-sm font-bold text-white/85">¡Hola, vecina o vecino!</Text>
-            <Text className="mt-0.5 pr-24 text-2xl font-extrabold leading-8 text-white">¿Qué mejoramos hoy en Carmen?</Text>
+            <Text className="pr-28 text-sm font-bold text-white/85">¡Hola, vecina o vecino!</Text>
+            <Text className="mt-0.5 pr-28 text-2xl font-extrabold leading-8 text-white">¿Qué mejoramos hoy en Carmen?</Text>
 
-            <View className="mt-4 flex-row gap-2">
+            <View className="mt-5 flex-row gap-2">
               <Dato numero={stats?.resueltos} etiqueta="Concluidos" color={C.verde} icono="checkmark-circle" />
               <Dato numero={stats?.enProceso} etiqueta="En proceso" color={C.amarillo} icono="time" />
               <Dato numero={stats?.total} etiqueta="Reportes" color={C.cian} icono="megaphone" />
@@ -113,12 +115,15 @@ export default function Inicio() {
                   className="overflow-hidden rounded-3xl"
                   style={{ shadowColor: c.color, shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 5 }}
                 >
-                  <View style={{ backgroundColor: c.color, height: ancha ? 92 : 118, padding: 14, flexDirection: ancha ? "row" : "column", alignItems: ancha ? "center" : "flex-start", justifyContent: "space-between", gap: 12 }}>
-                    <View style={{ position: "absolute", right: -18, bottom: -18, width: 80, height: 80, borderRadius: 40, backgroundColor: "rgba(255,255,255,0.15)" }} />
-                    <View className="h-12 w-12 items-center justify-center rounded-2xl bg-white/25">
-                      <Ionicons name={iconoCategoria(c.nombre)} size={28} color="#fff" />
-                    </View>
-                    <Text className={`text-base font-extrabold leading-5 text-white ${ancha ? "flex-1" : ""}`}>{c.nombre}</Text>
+                  <View style={{ backgroundColor: c.color, height: ancha ? 104 : 160, padding: 12, flexDirection: ancha ? "row" : "column", alignItems: ancha ? "center" : "flex-start", justifyContent: "space-between", gap: 10 }}>
+                    <View style={{ position: "absolute", right: -22, top: -22, width: 96, height: 96, borderRadius: 48, backgroundColor: "rgba(255,255,255,0.14)" }} />
+                    <Image
+                      source={ilustracionCategoria(c.nombre)}
+                      style={ancha ? { width: 80, height: 80 } : { width: 84, height: 84, alignSelf: "center" }}
+                      contentFit="contain"
+                      accessibilityIgnoresInvertColors
+                    />
+                    <Text className={`text-base font-extrabold leading-5 text-white ${ancha ? "flex-1 text-lg" : ""}`}>{c.nombre}</Text>
                   </View>
                 </Tocable>
               </Animated.View>
