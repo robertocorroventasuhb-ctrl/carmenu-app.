@@ -56,22 +56,32 @@ export async function entrar(f: FormData) {
   redirect("/panel");
 }
 
+export type EstadoPrimeraCuenta = {
+  error?: "codigo" | "usuario" | "nombre" | "distintas" | "corta" | "bloqueado";
+  /** Lo que la persona escribió (menos las contraseñas), para no borrar el formulario si hay un error. */
+  valores?: { codigo: string; nombre: string; usuario: string };
+};
+
 /** Primera cuenta de administrador (solo si todavía no hay ninguna). */
-export async function crearPrimeraCuenta(f: FormData) {
+export async function crearPrimeraCuenta(_previo: EstadoPrimeraCuenta, f: FormData): Promise<EstadoPrimeraCuenta> {
+  const valores = {
+    codigo: texto(f, "codigo").slice(0, 200),
+    nombre: texto(f, "nombre").slice(0, 80),
+    usuario: texto(f, "usuario").toLowerCase().slice(0, 40),
+  };
+  const fallo = (error: EstadoPrimeraCuenta["error"]): EstadoPrimeraCuenta => ({ error, valores });
   const ip = hashIp(await peticionActual());
-  const PAGINA = "/panel/primera-cuenta?error=";
-  if (await demasiadosIntentos(ip, "")) redirect(PAGINA + "bloqueado");
-  if (!codigoInicialCorrecto(String(f.get("codigo") ?? ""))) {
+  if (await demasiadosIntentos(ip, "")) return fallo("bloqueado");
+  if (!codigoInicialCorrecto(valores.codigo)) {
     await anotarFallo(ip, "");
-    redirect(PAGINA + "codigo");
+    return fallo("codigo");
   }
-  const usuario = texto(f, "usuario").toLowerCase();
-  const nombre = texto(f, "nombre").slice(0, 80);
+  const { usuario, nombre } = valores;
   const contrasena = String(f.get("contrasena") ?? "");
-  if (!FORMATO_USUARIO.test(usuario)) redirect(PAGINA + "usuario");
-  if (!nombre) redirect(PAGINA + "nombre");
-  if (contrasena !== String(f.get("contrasena2") ?? "")) redirect(PAGINA + "distintas");
-  if (problemaContrasena(contrasena)) redirect(PAGINA + "corta");
+  if (!nombre) return fallo("nombre");
+  if (!FORMATO_USUARIO.test(usuario)) return fallo("usuario");
+  if (problemaContrasena(contrasena)) return fallo("corta");
+  if (contrasena !== String(f.get("contrasena2") ?? "")) return fallo("distintas");
 
   const hash = await cifrarContrasena(contrasena);
   // Inserta solo si la tabla sigue vacía, en una sola instrucción (evita que se creen dos a la vez).
