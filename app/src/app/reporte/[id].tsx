@@ -77,7 +77,7 @@ export default function DetalleReporte() {
   if (!reporte) {
     return (
       <View className="flex-1 items-center justify-center bg-gray-50">
-        <ActivityIndicator size="large" color="#8E1AAE" />
+        <ActivityIndicator size="large" color="#5B11A8" />
       </View>
     );
   }
@@ -129,21 +129,21 @@ export default function DetalleReporte() {
             accessibilityRole="button"
             accessibilityState={{ selected: !!reporte.yaVoto }}
             className="mb-5 overflow-hidden rounded-2xl"
-            style={{ shadowColor: "#8E1AAE", shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}
+            style={{ shadowColor: "#5B11A8", shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}
           >
             <LinearGradient
-              colors={reporte.yaVoto ? ["#F8E8FF", "#F0D2FF"] : ["#5B11A8", "#8E1AAE"]}
+              colors={reporte.yaVoto ? ["#F8E8FF", "#F0D2FF"] : ["#5B11A8", "#5B11A8"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{ flexDirection: "row", alignItems: "center", padding: 16, gap: 12 }}
             >
               {votando ? (
-                <ActivityIndicator color={reporte.yaVoto ? "#8E1AAE" : "#fff"} />
+                <ActivityIndicator color={reporte.yaVoto ? "#5B11A8" : "#fff"} />
               ) : (
                 <Ionicons
                   name={reporte.yaVoto ? "checkmark-circle" : "arrow-up-circle"}
                   size={34}
-                  color={reporte.yaVoto ? "#8E1AAE" : "#fff"}
+                  color={reporte.yaVoto ? "#5B11A8" : "#fff"}
                 />
               )}
               <View className="flex-1">
@@ -165,7 +165,7 @@ export default function DetalleReporte() {
         {/* Ubicación */}
         <Animated.View entering={FadeInDown.delay(280).springify()} className="mb-6 overflow-hidden rounded-2xl bg-white shadow-sm">
           <View className="flex-row items-center gap-2 p-4">
-            <Ionicons name="location" size={20} color="#8E1AAE" />
+            <Ionicons name="location" size={20} color="#5B11A8" />
             <Text className="flex-1 text-sm font-medium text-gray-800">
               {reporte.direccionAproximada ?? "Dirección aproximada no disponible"}
             </Text>
@@ -232,7 +232,7 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
         <Animated.View entering={SlideInDown.springify().damping(18)} className="rounded-t-3xl bg-white p-5 pb-10">
           <View className="mb-4 h-1.5 w-12 self-center rounded-full bg-gray-300" />
           <View className="mb-1 flex-row items-center gap-2">
-            <Ionicons name="flag" size={20} color="#C92A2A" />
+            <Ionicons name="flag" size={20} color="#E0218A" />
             <Text className="text-lg font-extrabold text-gray-900">Reportar contenido inapropiado</Text>
           </View>
           <Text className="mb-4 text-sm text-gray-600">Lo revisa una persona del equipo. Si 3 teléfonos avisan, se oculta mientras tanto.</Text>
@@ -247,7 +247,7 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
                   activo ? "border-marca bg-marca-claro" : "border-gray-100 bg-gray-50"
                 }`}
               >
-                <Ionicons name={activo ? "radio-button-on" : "radio-button-off"} size={20} color={activo ? "#8E1AAE" : "#9CA3AF"} />
+                <Ionicons name={activo ? "radio-button-on" : "radio-button-off"} size={20} color={activo ? "#5B11A8" : "#9CA3AF"} />
                 <Text className={`flex-1 text-sm ${activo ? "font-bold text-marca-oscuro" : "text-gray-800"}`}>{m}</Text>
               </Tocable>
             );

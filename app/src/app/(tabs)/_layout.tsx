@@ -33,7 +33,7 @@ export default function LayoutPestanas() {
         tabBarInactiveTintColor: "rgba(255,255,255,0.65)",
         tabBarLabelStyle: { fontWeight: "800", fontSize: 12 },
         tabBarStyle: {
-          backgroundColor: C.moradoProfundo,
+          backgroundColor: C.morado,
           borderTopWidth: 0,
           height: 64,
           paddingTop: 6,

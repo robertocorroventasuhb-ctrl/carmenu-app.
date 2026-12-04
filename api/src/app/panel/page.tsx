@@ -8,6 +8,7 @@ import {
   folio,
   NOMBRE_ESTADO,
   NOMBRE_VISIBILIDAD,
+  textoSobre,
 } from "@/lib/panel/formato";
 import { requerirModerador } from "@/lib/panel/sesion";
 
@@ -85,7 +86,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Pa
               <div className="info">
                 <div className="etiquetas">
                   <span className="folio">{folio(r.folio)}</span>
-                  <span className="etq" style={{ background: `${r.color}22`, color: r.color }}>
+                  <span className="etq" style={{ background: r.color, color: textoSobre(r.color) }}>
                     {r.categoria}
                   </span>
                   <span className={`etq ${CLASE_ESTADO[r.estado]}`}>{NOMBRE_ESTADO[r.estado]}</span>

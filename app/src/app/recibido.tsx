@@ -43,7 +43,7 @@ function Confeti({ color, x, retraso }: { color: string; x: number; retraso: num
   );
 }
 
-const COLORES = [C.amarillo, C.cian, C.verde, C.rosa, "#FFFFFF"];
+const COLORES = [C.amarillo, C.cian, C.cian, C.magenta, "#FFFFFF"];
 
 export default function Recibido() {
   const { id, folio } = useLocalSearchParams<{ id: string; folio: string }>();
@@ -64,7 +64,7 @@ export default function Recibido() {
             <View className="flex-row items-end">
               <Animated.View entering={ZoomIn.delay(250).springify().damping(9)} style={[estiloLatido, { marginRight: -6, marginBottom: 70, zIndex: 1 }]}>
                 <View className="h-16 w-16 items-center justify-center rounded-full border-4 border-white" style={{ backgroundColor: C.amarillo }}>
-                  <Ionicons name="checkmark" size={38} color={C.moradoProfundo} />
+                  <Ionicons name="checkmark" size={38} color={C.morado} />
                 </View>
               </Animated.View>
               <Mascota alto={160} pose="pulgar" />
@@ -96,7 +96,7 @@ export default function Recibido() {
         {PASOS.map((p, i) => (
           <Animated.View key={p.titulo} entering={FadeInDown.delay(480 + i * 90).springify()} className="mb-2 flex-row items-start gap-3 rounded-2xl bg-white p-3.5">
             <View className="h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: C.lila }}>
-              <Ionicons name={p.icono} size={18} color={C.violeta} />
+              <Ionicons name={p.icono} size={18} color={C.morado} />
             </View>
             <View className="flex-1">
               <Text className="text-sm font-extrabold text-gray-900">

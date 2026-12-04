@@ -14,7 +14,7 @@ import { Tocable } from "@/components/Tocable";
 import { obtenerEstadisticas, obtenerReportes } from "@/lib/api";
 import { ilustracionCategoria } from "@/lib/categoriaIlustracion";
 import { folio } from "@/lib/formato";
-import { C, DEGRADADO, DEGRADADO_AMARILLO, LEMA, NOMBRE_APP } from "@/lib/marca";
+import { C, DEGRADADO, DEGRADADO_AMARILLO, LEMA, NOMBRE_APP, textoSobre } from "@/lib/marca";
 import { mostrarInfoPrivacidad } from "@/lib/reglas";
 import type { Estadisticas, Reporte } from "@/lib/tipos";
 import { useCategorias } from "@/lib/useCategorias";
@@ -77,8 +77,8 @@ export default function Inicio() {
               await cargar();
               setRefrescando(false);
             }}
-            tintColor={C.violeta}
-            colors={[C.violeta]}
+            tintColor={C.morado}
+            colors={[C.morado]}
           />
         }
       >
@@ -86,18 +86,18 @@ export default function Inicio() {
         <Animated.View entering={FadeInDown.springify().damping(16)} className="mx-4 mt-4 overflow-hidden rounded-3xl"
           style={{ shadowColor: C.morado, shadowOpacity: 0.3, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 8 }}
         >
-          <LinearGradient colors={[C.moradoProfundo, C.morado, C.magenta]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18 }}>
+          <LinearGradient colors={[C.morado, C.morado, C.magenta]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18 }}>
             {/* Círculos decorativos */}
             <View style={{ position: "absolute", right: -26, top: -26, width: 140, height: 140, borderRadius: 70, backgroundColor: C.amarillo, opacity: 0.95 }} />
             <View style={{ position: "absolute", right: 112, top: 14, width: 22, height: 22, borderRadius: 11, backgroundColor: C.cian }} />
-            <View style={{ position: "absolute", right: 122, top: 86, width: 12, height: 12, borderRadius: 6, backgroundColor: C.verde }} />
+            <View style={{ position: "absolute", right: 122, top: 86, width: 12, height: 12, borderRadius: 6, backgroundColor: C.cian }} />
             <Mascota alto={126} style={{ position: "absolute", right: 10, top: 6 }} />
 
             <Text className="pr-28 text-sm font-bold text-white/85">¡Hola, vecina o vecino!</Text>
             <Text className="mt-0.5 pr-28 text-2xl font-extrabold leading-8 text-white">¿Qué mejoramos hoy en Carmen?</Text>
 
             <View className="mt-5 flex-row gap-2">
-              <Dato numero={stats?.resueltos} etiqueta="Concluidos" color={C.verde} icono="checkmark-circle" />
+              <Dato numero={stats?.resueltos} etiqueta="Concluidos" color={C.cian} icono="checkmark-circle" />
               <Dato numero={stats?.enProceso} etiqueta="En proceso" color={C.amarillo} icono="time" />
               <Dato numero={stats?.total} etiqueta="Reportes" color={C.cian} icono="megaphone" />
             </View>
@@ -128,7 +128,7 @@ export default function Inicio() {
                       contentFit="contain"
                       accessibilityIgnoresInvertColors
                     />
-                    <Text className={`text-base font-extrabold leading-5 text-white ${ancha ? "flex-1 text-lg" : ""}`}>{c.nombre}</Text>
+                    <Text className={`text-base font-extrabold leading-5 ${ancha ? "flex-1 text-lg" : ""}`} style={{ color: textoSobre(c.color) }}>{c.nombre}</Text>
                   </View>
                 </Tocable>
               </Animated.View>
@@ -144,13 +144,13 @@ export default function Inicio() {
             vibracion="media"
             accessibilityRole="button"
             className="overflow-hidden rounded-3xl"
-            style={{ shadowColor: "#B08800", shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}
+            style={{ shadowColor: "#5B11A8", shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}
           >
             <LinearGradient colors={DEGRADADO_AMARILLO} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
               style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingVertical: 17 }}
             >
-              <Ionicons name="camera" size={24} color={C.moradoProfundo} />
-              <Text className="text-lg font-extrabold" style={{ color: C.moradoProfundo }}>
+              <Ionicons name="camera" size={24} color={C.morado} />
+              <Text className="text-lg font-extrabold" style={{ color: C.morado }}>
                 Tomar foto y reportar
               </Text>
             </LinearGradient>
@@ -169,7 +169,7 @@ export default function Inicio() {
             <View className="mx-4 mb-2 mt-7 flex-row items-center justify-between">
               <Text className="text-lg font-extrabold text-gray-900">Lo más reciente</Text>
               <Tocable onPress={() => router.push("/lista")} accessibilityRole="link">
-                <Text className="text-sm font-bold" style={{ color: C.violeta }}>
+                <Text className="text-sm font-bold" style={{ color: C.morado }}>
                   Ver todos
                 </Text>
               </Tocable>
