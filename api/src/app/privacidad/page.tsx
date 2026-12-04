@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { PaginaLegal, Pendiente, Valor } from "@/components/Legal";
-import { FECHA_AVISO, responsable as r } from "@/lib/legal";
+import { FECHA_AVISO, NOMBRE_APP, responsable as r } from "@/lib/legal";
 import { DIAS_CONSERVAR_HUELLAS, LIMITE_DIARIO_DISPOSITIVO } from "@/lib/reglas";
 
 export const metadata: Metadata = {
-  title: "Aviso de privacidad · CarmenU",
+  title: `Aviso de privacidad · ${NOMBRE_APP}`,
 };
 
 function Correo() {
@@ -18,11 +18,11 @@ function Correo() {
  */
 export default function Privacidad() {
   return (
-    <PaginaLegal titulo="Aviso de privacidad integral de CarmenU">
+    <PaginaLegal titulo={`Aviso de privacidad integral de ${NOMBRE_APP}`}>
       <p>Última actualización: {FECHA_AVISO}.</p>
 
       <p>
-        CarmenU es una app ciudadana e independiente para reportar problemas de obra pública en Ciudad del
+        {NOMBRE_APP} es una app ciudadana e independiente para reportar problemas de obra pública en Ciudad del
         Carmen, Campeche (baches, postes caídos, fugas de agua, alumbrado descompuesto y similares). No es una
         app del gobierno municipal. Este aviso explica qué datos tratamos, para qué, con quién los compartimos y
         cómo puedes ejercer tus derechos.
@@ -76,7 +76,7 @@ export default function Privacidad() {
           avisos repetidos, y ocultar automáticamente un reporte cuando varios teléfonos distintos avisan que es
           inapropiado.
         </li>
-        <li>Revisar y moderar los reportes, cambiar su estado (recibido, en proceso, resuelto) y atender tus solicitudes.</li>
+        <li>Revisar y moderar los reportes, cambiar su estado (registrado, en proceso, concluido) y atender tus solicitudes.</li>
       </ul>
       <p>
         <strong>No usamos tus datos para publicidad, mercadotecnia ni perfiles</strong>, y no los vendemos. Podemos
@@ -86,7 +86,7 @@ export default function Privacidad() {
 
       <h2>4. Qué es público</h2>
       <p>
-        La foto, la categoría, la descripción, la dirección aproximada, la fecha, el estado y el número de votos de
+        La foto, la categoría, la descripción, la dirección aproximada, la fecha, el folio, el estado y el número de votos de
         cada reporte son <strong>públicos</strong>. En el mapa público el punto se muestra redondeado a unos 30
         metros, para no revelar el lugar exacto donde estabas; el punto exacto solo lo ve el equipo de moderación.
         Quién hizo un reporte, quién votó o quién avisó nunca se muestra.

@@ -5,6 +5,7 @@ import {
   CLASE_ESTADO,
   CLASE_VISIBILIDAD,
   fechaHora,
+  folio,
   NOMBRE_ESTADO,
   NOMBRE_VISIBILIDAD,
 } from "@/lib/panel/formato";
@@ -12,7 +13,7 @@ import { requerirModerador } from "@/lib/panel/sesion";
 
 const NOMBRE_VISTA: Record<Vista, string> = { revisar: "Por revisar", todos: "Todos", ocultos: "Ocultos" };
 
-type Params = { vista?: string; estado?: string; pagina?: string; aviso?: string };
+type Params = { vista?: string; estado?: string; pagina?: string; aviso?: string; folio?: string };
 
 export default async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
   await requerirModerador();
@@ -21,7 +22,11 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Pa
   const estado = (ESTADOS as readonly string[]).includes(p.estado ?? "") ? (p.estado as Estado) : undefined;
   const pagina = Math.max(1, Math.min(1000, Number.parseInt(p.pagina ?? "1", 10) || 1));
 
-  const [{ filas, hayMas }, pendientes] = await Promise.all([listaPanel(vista, estado, pagina), cuantosPorRevisar()]);
+  const numFolio = Number.parseInt((p.folio ?? "").replace(/\D/g, ""), 10) || undefined;
+  const [{ filas, hayMas }, pendientes] = await Promise.all([
+    listaPanel(vista, estado, pagina, numFolio),
+    cuantosPorRevisar(),
+  ]);
 
   const enlace = (cambios: Partial<Record<"vista" | "estado" | "pagina", string | undefined>>) => {
     const q = new URLSearchParams();
@@ -36,6 +41,14 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Pa
     <>
       <h1 className="titulo">Reportes</h1>
       {p.aviso === "borrado" ? <div className="mensaje ok">El reporte se borró.</div> : null}
+
+      <form className="buscar" action="/panel">
+        <input className="entrada" name="folio" inputMode="numeric" placeholder="Buscar por folio, ej. 123" defaultValue={p.folio ?? ""} />
+        <button className="boton secundario" type="submit">
+          Buscar
+        </button>
+        {numFolio ? <Link href="/panel">Quitar búsqueda</Link> : null}
+      </form>
 
       <div className="pestanas">
         {VISTAS.map((v) => (
@@ -57,7 +70,11 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Pa
 
       {filas.length === 0 ? (
         <div className="tarjeta vacio">
-          {vista === "revisar" ? "No hay nada por revisar. ¡Todo en orden!" : "No hay reportes con estos filtros."}
+          {numFolio
+            ? "No hay ningún reporte con ese folio."
+            : vista === "revisar"
+              ? "No hay nada por revisar. ¡Todo en orden!"
+              : "No hay reportes con estos filtros."}
         </div>
       ) : (
         <div className="lista">
@@ -67,6 +84,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Pa
               <img src={r.fotoUrl} alt="" loading="lazy" />
               <div className="info">
                 <div className="etiquetas">
+                  <span className="folio">{folio(r.folio)}</span>
                   <span className="etq" style={{ background: `${r.color}22`, color: r.color }}>
                     {r.categoria}
                   </span>

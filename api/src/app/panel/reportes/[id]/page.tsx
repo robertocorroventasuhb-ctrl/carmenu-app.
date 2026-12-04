@@ -8,6 +8,7 @@ import {
   CLASE_ESTADO,
   CLASE_VISIBILIDAD,
   fechaHora,
+  folio,
   NOMBRE_ACCION,
   NOMBRE_ESTADO,
   NOMBRE_VISIBILIDAD,
@@ -40,6 +41,7 @@ export default async function DetallePanel({
   const [r] = await db()
     .select({
       id: reportes.id,
+      folio: reportes.folio,
       descripcion: reportes.descripcion,
       fotoUrl: reportes.fotoUrl,
       estado: reportes.estado,
@@ -129,6 +131,10 @@ export default async function DetallePanel({
             </div>
             <p style={{ fontSize: 16, margin: "0 0 14px", whiteSpace: "pre-wrap" }}>{r.descripcion}</p>
             <dl className="datos">
+              <dt>Folio</dt>
+              <dd>
+                <strong>{folio(r.folio)}</strong>
+              </dd>
               <dt>Enviado</dt>
               <dd>{fechaHora(r.creadoEn)}</dd>
               <dt>Votos</dt>

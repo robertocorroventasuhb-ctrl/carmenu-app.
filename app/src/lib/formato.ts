@@ -1,9 +1,9 @@
 import type { Estado } from "./tipos";
 
 export const ESTADOS: { valor: Estado; etiqueta: string; color: string; fondo: string }[] = [
-  { valor: "recibido", etiqueta: "Recibido", color: "#1864AB", fondo: "#E7F5FF" },
-  { valor: "en_proceso", etiqueta: "En proceso", color: "#E67700", fondo: "#FFF9DB" },
-  { valor: "resuelto", etiqueta: "Resuelto", color: "#2B8A3E", fondo: "#EBFBEE" },
+  { valor: "recibido", etiqueta: "Registrado", color: "#0077B6", fondo: "#E0F7FF" },
+  { valor: "en_proceso", etiqueta: "En proceso", color: "#B26A00", fondo: "#FFF4C2" },
+  { valor: "resuelto", etiqueta: "Concluido", color: "#1E8E4F", fondo: "#E3F9EC" },
 ];
 
 export function infoEstado(estado: Estado) {
@@ -24,4 +24,9 @@ export function fecha(iso: string) {
 
 export function fechaCorta(iso: string) {
   return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" }).format(new Date(iso));
+}
+
+/** Folio con ceros a la izquierda: 123 → "#000123". */
+export function folio(n: number) {
+  return `#${String(n).padStart(6, "0")}`;
 }

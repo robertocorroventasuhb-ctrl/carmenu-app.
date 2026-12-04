@@ -10,3 +10,6 @@ export const revisadoPorAbogado = process.env.AVISO_REVISADO === "si";
 
 // Cambia esta fecha y la versión de las reglas en la app cuando el texto cambie de fondo.
 export const FECHA_AVISO = "4 de diciembre de 2026";
+
+// Nombre visible de la app en las páginas web. Si cambias el nombre, cámbialo aquí y en app/app.config.ts.
+export const NOMBRE_APP = "CarmenU";

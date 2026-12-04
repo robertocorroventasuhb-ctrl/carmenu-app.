@@ -3,7 +3,7 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, FlatList, RefreshControl, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, RefreshControl, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { IconoCategoria } from "@/components/CategoriaEtiqueta";
@@ -13,8 +13,9 @@ import { Tocable } from "@/components/Tocable";
 import { Votos } from "@/components/Votos";
 import { obtenerReportes } from "@/lib/api";
 import { iconoCategoria } from "@/lib/categoriaIcono";
-import { abrir, URL_PRIVACIDAD, URL_REGLAS } from "@/lib/reglas";
-import { ESTADOS, fechaCorta } from "@/lib/formato";
+import { mostrarInfoPrivacidad } from "@/lib/reglas";
+import { ESTADOS, fechaCorta, folio } from "@/lib/formato";
+import { DEGRADADO } from "@/lib/marca";
 import type { Estado, Reporte } from "@/lib/tipos";
 import { useCategorias } from "@/lib/useCategorias";
 
@@ -74,15 +75,15 @@ export default function Lista() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <LinearGradient colors={["#0FA3B1", "#0B7285"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+      <LinearGradient colors={DEGRADADO} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
         <SafeAreaView edges={["top"]}>
           <View className="flex-row items-start px-4 pb-4 pt-3">
             <View className="flex-1">
-              <Text className="text-2xl font-extrabold text-white">Reportes recientes</Text>
+              <Text className="text-2xl font-extrabold text-white">Reportes</Text>
               <Text className="text-sm text-white/85">Lo que la gente está viendo en Ciudad del Carmen</Text>
             </View>
             <Tocable
-              onPress={mostrarInfo}
+              onPress={mostrarInfoPrivacidad}
               accessibilityRole="button"
               accessibilityLabel="Privacidad y reglas de uso"
               className="h-10 w-10 items-center justify-center rounded-full bg-white/20"
@@ -129,7 +130,7 @@ export default function Lista() {
         onEndReached={cargarMas}
         onEndReachedThreshold={0.5}
         refreshControl={
-          <RefreshControl refreshing={refrescando} onRefresh={() => cargarPrimera(true)} colors={["#0B7285"]} tintColor="#0B7285" />
+          <RefreshControl refreshing={refrescando} onRefresh={() => cargarPrimera(true)} colors={["#8E1AAE"]} tintColor="#8E1AAE" />
         }
         ListEmptyComponent={
           cargando ? undefined : (
@@ -142,7 +143,7 @@ export default function Lista() {
         ListFooterComponent={
           cargando ? (
             <View className="p-6">
-              <ActivityIndicator color="#0B7285" />
+              <ActivityIndicator color="#8E1AAE" />
             </View>
           ) : error && reportes.length ? (
             <Tocable onPress={cargarMas} className="p-4">
@@ -180,7 +181,9 @@ function Fila({ reporte, indice }: { reporte: Reporte; indice: number }) {
             <Text className="text-sm font-extrabold text-gray-900" style={{ color: reporte.categoria.color }}>
               {reporte.categoria.nombre}
             </Text>
-            <Text className="text-xs text-gray-400">{fechaCorta(reporte.creadoEn)}</Text>
+            <Text className="text-xs text-gray-400">
+              {folio(reporte.folio)} · {fechaCorta(reporte.creadoEn)}
+            </Text>
           </View>
           <Text className="my-1 text-sm leading-5 text-gray-700" numberOfLines={2}>
             {reporte.descripcion}
@@ -195,10 +198,3 @@ function Fila({ reporte, indice }: { reporte: Reporte; indice: number }) {
   );
 }
 
-function mostrarInfo() {
-  Alert.alert("Privacidad y reglas", "CarmenU no pide tu nombre ni cuenta. Consulta cómo cuidamos tus datos y las reglas de uso.", [
-    { text: "Aviso de privacidad", onPress: () => abrir(URL_PRIVACIDAD) },
-    { text: "Reglas de uso", onPress: () => abrir(URL_REGLAS) },
-    { text: "Cerrar", style: "cancel" },
-  ]);
-}

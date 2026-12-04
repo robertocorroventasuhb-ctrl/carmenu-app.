@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { moderadorActual, MINUTOS_VENTANA } from "@/lib/panel/sesion";
+import { NOMBRE_APP } from "@/lib/legal";
 import { entrar } from "../acciones";
 
 const ERRORES: Record<string, string> = {
@@ -14,7 +15,7 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
     <div className="entrada-caja">
       <div className="tarjeta">
         <h1 className="titulo">Entrar al panel</h1>
-        <p style={{ marginTop: -8, color: "var(--suave)", fontSize: 14 }}>Solo para el equipo de moderación de CarmenU.</p>
+        <p style={{ marginTop: -8, color: "var(--suave)", fontSize: 14 }}>Solo para el equipo de moderación de {NOMBRE_APP}.</p>
         {error && ERRORES[error] ? <div className="mensaje error">{ERRORES[error]}</div> : null}
         <form action={entrar}>
           <label className="campo">

@@ -25,10 +25,11 @@ function condicionVista(vista: Vista): SQL | undefined {
 
 export const POR_PAGINA = 30;
 
-export async function listaPanel(vista: Vista, estado: Estado | undefined, pagina: number) {
+export async function listaPanel(vista: Vista, estado: Estado | undefined, pagina: number, numFolio?: number) {
   const filas = await db()
     .select({
       id: reportes.id,
+      folio: reportes.folio,
       descripcion: reportes.descripcion,
       fotoUrl: reportes.fotoUrl,
       estado: reportes.estado,
@@ -42,7 +43,12 @@ export async function listaPanel(vista: Vista, estado: Estado | undefined, pagin
     })
     .from(reportes)
     .innerJoin(categorias, eq(reportes.categoriaId, categorias.id))
-    .where(and(condicionVista(vista), estado ? eq(reportes.estado, estado) : undefined))
+    .where(
+      // Buscar por folio ignora los demás filtros.
+      numFolio
+        ? eq(reportes.folio, numFolio)
+        : and(condicionVista(vista), estado ? eq(reportes.estado, estado) : undefined),
+    )
     // En "por revisar" van primero los que más avisos tienen.
     .orderBy(...(vista === "revisar" ? [desc(avisosPendientes)] : []), desc(reportes.creadoEn))
     .limit(POR_PAGINA + 1)

@@ -89,9 +89,9 @@ export async function POST(req: Request) {
         fotoUrl: urlPublica(d.fotoClave),
         huellaDispositivo: huella.texto,
       })
-      .returning({ id: reportes.id });
+      .returning({ id: reportes.id, folio: reportes.folio });
 
-    return NextResponse.json({ id: nuevo!.id }, { status: 201 });
+    return NextResponse.json({ id: nuevo!.id, folio: nuevo!.folio }, { status: 201 });
   } catch (e) {
     return errorInterno(e);
   }

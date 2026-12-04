@@ -37,16 +37,17 @@ export default function Layout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
-          headerTintColor: "#0B7285",
+          headerTintColor: "#8E1AAE",
           headerTitleStyle: { color: "#111827", fontWeight: "800" },
           headerShadowVisible: false,
-          contentStyle: { backgroundColor: "#F9FAFB" },
+          contentStyle: { backgroundColor: "#FBF7FE" },
           headerBackTitle: "Atrás",
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="reportar" options={{ title: "Reportar problema", presentation: "modal" }} />
         <Stack.Screen name="reporte/[id]" options={{ title: "Detalle del reporte" }} />
+        <Stack.Screen name="recibido" options={{ headerShown: false, gestureEnabled: false, animation: "fade" }} />
       </Stack>
     </>
   );

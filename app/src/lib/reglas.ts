@@ -1,5 +1,5 @@
 import * as SecureStore from "expo-secure-store";
-import { Linking, Platform } from "react-native";
+import { Alert, Linking, Platform } from "react-native";
 import { API_URL } from "./config";
 
 /**
@@ -36,4 +36,13 @@ export const URL_REGLAS = `${API_URL}/terminos`;
 
 export function abrir(url: string) {
   Linking.openURL(url).catch(() => {});
+}
+
+/** Ventana con enlaces al aviso de privacidad y a las reglas de uso. */
+export function mostrarInfoPrivacidad() {
+  Alert.alert("Privacidad y reglas", "No pedimos tu nombre ni crear cuenta. Consulta cómo cuidamos tus datos y las reglas de uso.", [
+    { text: "Aviso de privacidad", onPress: () => abrir(URL_PRIVACIDAD) },
+    { text: "Reglas de uso", onPress: () => abrir(URL_REGLAS) },
+    { text: "Cerrar", style: "cancel" },
+  ]);
 }

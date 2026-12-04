@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import * as ImagePicker from "expo-image-picker";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring, ZoomIn } from "react-native-reanimated";
 import {
@@ -40,7 +40,9 @@ export default function Reportar() {
   const [punto, setPunto] = useState<Punto | null>(null);
   const [estadoUbicacion, setEstadoUbicacion] = useState<EstadoUbicacion>("buscando");
   const [direccion, setDireccion] = useState<string | null>(null);
-  const [categoriaId, setCategoriaId] = useState<number | null>(null);
+  // Si se llegó desde un botón de categoría del inicio, ya viene elegida.
+  const { categoria: categoriaInicial } = useLocalSearchParams<{ categoria?: string }>();
+  const [categoriaId, setCategoriaId] = useState<number | null>(Number(categoriaInicial) || null);
   const [descripcion, setDescripcion] = useState("");
   const [enviando, setEnviando] = useState(false);
 
@@ -126,7 +128,7 @@ export default function Reportar() {
     setEnviando(true);
     try {
       const fotoClave = await subirFoto(foto);
-      const { id } = await crearReporte({
+      const { id, folio } = await crearReporte({
         categoriaId,
         descripcion: texto,
         latitud: Number(punto.latitude.toFixed(6)),
@@ -135,8 +137,7 @@ export default function Reportar() {
         fotoClave,
       });
       vibrar("exito");
-      Alert.alert("¡Reporte enviado!", "Gracias por ayudar a mejorar Ciudad del Carmen.");
-      router.replace({ pathname: "/reporte/[id]", params: { id } });
+      router.replace({ pathname: "/recibido", params: { id, folio: String(folio) } });
     } catch (e) {
       if (e instanceof ErrorApi && e.codigo === "limite_diario") {
         Alert.alert("Límite diario alcanzado", e.message);
@@ -176,7 +177,7 @@ export default function Reportar() {
           )}
           {procesandoFoto ? (
             <View className="mb-3 flex-row items-center gap-2">
-              <ActivityIndicator color="#0B7285" />
+              <ActivityIndicator color="#8E1AAE" />
               <Text className="text-gray-600">Preparando la foto…</Text>
             </View>
           ) : null}
@@ -223,13 +224,13 @@ export default function Reportar() {
                       setPunto({ ...punto });
                     }
                   }}
-                  pinColor="#F76707"
+                  pinColor="#E0218A"
                 />
               ) : null}
             </MapView>
           </View>
           <View className="flex-row items-center gap-2">
-            <Ionicons name="location" size={16} color={punto ? "#0B7285" : "#ADB5BD"} />
+            <Ionicons name="location" size={16} color={punto ? "#8E1AAE" : "#ADB5BD"} />
             <Text className="flex-1 text-sm text-gray-600">
               {punto ? (direccion ?? "Dirección aproximada no disponible") : "Aún no hay punto marcado."}
             </Text>
@@ -299,7 +300,7 @@ function Progreso({ completos, total }: { completos: number; total: number }) {
       </View>
       <View className="h-2 overflow-hidden rounded-full bg-gray-100">
         <Animated.View style={[{ height: "100%", borderRadius: 999, overflow: "hidden" }, estilo]}>
-          <LinearGradient colors={["#0FA3B1", "#F76707"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1 }} />
+          <LinearGradient colors={["#5B11A8", "#E0218A"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1 }} />
         </Animated.View>
       </View>
     </View>
@@ -332,7 +333,7 @@ function Seccion({
           </Animated.View>
         ) : (
           <LinearGradient
-            colors={["#0FA3B1", "#0B7285"]}
+            colors={["#5B11A8", "#8E1AAE"]}
             style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" }}
           >
             <Text className="text-sm font-extrabold text-white">{numero}</Text>

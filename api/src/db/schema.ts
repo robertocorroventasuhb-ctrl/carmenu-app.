@@ -35,6 +35,8 @@ export const reportes = pgTable(
   "reportes",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    // Número corto y consecutivo para que la gente pueda dar seguimiento ("folio #000123").
+    folio: serial("folio").notNull().unique(),
     categoriaId: integer("categoria_id")
       .notNull()
       .references(() => categorias.id),

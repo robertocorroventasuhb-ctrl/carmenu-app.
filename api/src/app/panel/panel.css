@@ -1,8 +1,8 @@
 /* Estilos del panel de moderación. Solo se cargan en /panel. */
 :root {
-  --marca: #0b7285;
-  --marca-oscuro: #085a69;
-  --marca-claro: #e3fafc;
+  --marca: #8e1aae;
+  --marca-oscuro: #5b11a8;
+  --marca-claro: #f8e8ff;
   --fondo: #f4f6f8;
   --tarjeta: #ffffff;
   --texto: #1f2937;
@@ -18,7 +18,7 @@
 .panel { background: var(--fondo); min-height: 100vh; color: var(--texto); }
 .panel * { box-sizing: border-box; }
 .panel a { color: var(--marca); }
-.barra { background: linear-gradient(135deg, #0fa3b1, #0b7285 55%, #085a69); color: #fff; }
+.barra { background: linear-gradient(120deg, #5b11a8, #9d1fb0 55%, #e0218a); color: #fff; border-bottom: 4px solid #ffd60a; }
 .barra-dentro { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .barra .logo { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; margin-right: auto; }
 .barra nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
@@ -78,3 +78,6 @@ h2.sub { font-size: 17px; margin: 0 0 12px; }
 .paginas { display: flex; justify-content: space-between; margin-top: 16px; }
 .confirmar { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--peligro); }
 details.zona-peligro summary { cursor: pointer; color: var(--peligro); font-weight: 700; font-size: 14px; }
+.buscar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.buscar .entrada { width: 240px; max-width: 100%; }
+.folio { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--suave); }

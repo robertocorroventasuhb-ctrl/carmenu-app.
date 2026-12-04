@@ -1,6 +1,6 @@
 import { API_URL } from "./config";
 import { idDispositivo } from "./dispositivo";
-import type { Categoria, Estado, Reporte } from "./tipos";
+import type { Categoria, Estadisticas, Estado, Reporte } from "./tipos";
 
 export class ErrorApi extends Error {
   constructor(
@@ -77,7 +77,7 @@ export type NuevoReporte = {
 };
 
 export function crearReporte(datos: NuevoReporte) {
-  return pedir<{ id: string }>("/api/reportes", { method: "POST", body: JSON.stringify(datos) });
+  return pedir<{ id: string; folio: number }>("/api/reportes", { method: "POST", body: JSON.stringify(datos) });
 }
 
 export function votar(reporteId: string) {
@@ -91,4 +91,8 @@ export function enviarAviso(reporteId: string, motivo: string) {
     method: "POST",
     body: JSON.stringify({ motivo }),
   });
+}
+
+export function obtenerEstadisticas() {
+  return pedir<Estadisticas>("/api/estadisticas");
 }

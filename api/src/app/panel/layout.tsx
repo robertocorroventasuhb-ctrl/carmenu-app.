@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NOMBRE_APP } from "@/lib/legal";
 import { moderadorActual } from "@/lib/panel/sesion";
 import { salir } from "./acciones";
 import "./panel.css";
 
 export const metadata: Metadata = {
-  title: "Panel de moderación · CarmenU",
+  title: `Panel de moderación · ${NOMBRE_APP}`,
   robots: { index: false, follow: false },
 };
 
@@ -19,7 +20,7 @@ export default async function LayoutPanel({ children }: { children: ReactNode })
       <header className="barra">
         <div className="barra-dentro">
           <Link href="/panel" className="logo">
-            CarmenU · Moderación
+            {NOMBRE_APP} · Moderación
           </Link>
           {yo ? (
             <nav>

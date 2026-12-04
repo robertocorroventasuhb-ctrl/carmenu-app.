@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { NOMBRE_APP } from "@/lib/marca";
 import { abrir, URL_PRIVACIDAD, URL_REGLAS } from "@/lib/reglas";
 import { Boton, DEGRADADO_MARCA } from "./Boton";
 import { Tocable, vibrar } from "./Tocable";
@@ -14,7 +15,7 @@ type Icono = ComponentProps<typeof Ionicons>["name"];
 const REGLAS: { icono: Icono; color: string; titulo: string; texto: string }[] = [
   {
     icono: "construct",
-    color: "#0B7285",
+    color: "#8E1AAE",
     titulo: "Solo problemas públicos",
     texto: "Baches, alumbrado, fugas, postes, basura. Nada de asuntos personales ni propaganda.",
   },
@@ -54,7 +55,7 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
               <Ionicons name="people" size={42} color="#fff" />
             </Animated.View>
             <Animated.View entering={FadeInDown.delay(80)}>
-              <Text className="text-center text-2xl font-extrabold text-white">Bienvenido a CarmenU</Text>
+              <Text className="text-center text-2xl font-extrabold text-white">Bienvenido a {NOMBRE_APP}</Text>
             </Animated.View>
             <Animated.View entering={FadeInDown.delay(140)}>
               <Text className="mt-1 text-center text-sm leading-5 text-white/90">
@@ -84,7 +85,7 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
 
         <Animated.View entering={FadeInDown.delay(600)} className="mt-1 rounded-2xl bg-marca-claro p-4">
           <View className="flex-row items-center gap-2">
-            <Ionicons name="lock-closed" size={16} color="#0B7285" />
+            <Ionicons name="lock-closed" size={16} color="#8E1AAE" />
             <Text className="text-sm font-bold text-marca-oscuro">Tu privacidad</Text>
           </View>
           <Text className="mt-1 text-sm leading-5 text-marca-oscuro">

@@ -7,9 +7,9 @@ export function fechaHora(d: Date | string) {
 }
 
 export const NOMBRE_ESTADO: Record<Estado, string> = {
-  recibido: "Recibido",
+  recibido: "Registrado",
   en_proceso: "En proceso",
-  resuelto: "Resuelto",
+  resuelto: "Concluido",
 };
 
 export const CLASE_ESTADO: Record<Estado, string> = {
@@ -38,3 +38,8 @@ export const NOMBRE_ACCION: Record<string, string> = {
   borrar: "Borró el reporte",
   oculto_auto: "Se ocultó solo por avisos",
 };
+
+/** Folio con ceros a la izquierda: 123 → "#000123". Igual que en la app. */
+export function folio(n: number) {
+  return `#${String(n).padStart(6, "0")}`;
+}

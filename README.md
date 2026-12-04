@@ -53,6 +53,7 @@ Comprueba que funciona abriendo <http://localhost:3000/api/categorias> y <http:/
 | Método | Ruta | Qué hace |
 | --- | --- | --- |
 | GET | `/api/categorias` | Categorías activas. |
+| GET | `/api/estadisticas` | Total de reportes públicos, en proceso y concluidos (para el inicio de la app). |
 | GET | `/api/reportes?categoria=&estado=&cursor=` | Lista paginada (20 por página), más recientes primero. |
 | GET | `/api/reportes/mapa` | Los 500 reportes más recientes, para el mapa. |
 | GET | `/api/reportes/:id` | Detalle de un reporte. |
@@ -153,6 +154,12 @@ Identificadores de la app: `com.carmenu.reportes` (Android e iPhone). Se pueden 
 
 Ver [SEGURIDAD.md](SEGURIDAD.md) (verificación en dos pasos, respaldos, alertas y límite de peticiones en Vercel).
 
+## Nombre y colores
+
+- El nombre visible se cambia en una sola línea de `app/app.config.ts` (`NOMBRE`) y en
+  `NOMBRE_APP` de `api/src/lib/legal.ts` para las páginas web.
+- La paleta (morado, magenta, amarillo, cian y verde) vive en `app/src/lib/marca.ts`.
+
 ## Reglas de la app
 
 - Sin cuentas: no se pide nombre, teléfono ni correo.
@@ -170,3 +177,6 @@ Ver [SEGURIDAD.md](SEGURIDAD.md) (verificación en dos pasos, respaldos, alertas
 - La primera vez que se abre, la app muestra las reglas de uso y hay que tocar "Acepto". Si cambias las
   reglas o el aviso de fondo, sube `VERSION_REGLAS` en `app/src/lib/reglas.ts` para que se vuelvan a pedir.
 - La dirección aproximada no incluye el número de casa.
+- Cada reporte tiene un folio consecutivo (`#000123`) que se muestra al enviarlo, en la lista, en el
+  detalle y en el panel (donde se puede buscar). En pantalla los estados se llaman Registrado, En proceso
+  y Concluido (en la base siguen siendo `recibido`, `en_proceso` y `resuelto`).

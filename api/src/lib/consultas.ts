@@ -12,6 +12,7 @@ export const esPublico = sql`${reportes.visibilidad} = 'publico'`;
 /** Campos públicos de un reporte. La huella nunca se incluye y la ubicación va redondeada. */
 export const camposPublicos = {
   id: reportes.id,
+  folio: reportes.folio,
   descripcion: reportes.descripcion,
   latitud: redondeada(reportes.latitud),
   longitud: redondeada(reportes.longitud),

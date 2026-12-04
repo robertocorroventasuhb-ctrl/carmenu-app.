@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { PaginaLegal, Valor } from "@/components/Legal";
-import { FECHA_AVISO, responsable as r } from "@/lib/legal";
+import { FECHA_AVISO, NOMBRE_APP, responsable as r } from "@/lib/legal";
 import { AVISOS_PARA_OCULTAR, LIMITE_DIARIO_DISPOSITIVO } from "@/lib/reglas";
 
 export const metadata: Metadata = {
-  title: "Reglas de uso · CarmenU",
+  title: `Reglas de uso · ${NOMBRE_APP}`,
 };
 
 /** Reglas de uso que la persona acepta al abrir la app por primera vez. BORRADOR para revisión legal. */
 export default function Terminos() {
   return (
-    <PaginaLegal titulo="Reglas de uso de CarmenU">
+    <PaginaLegal titulo={`Reglas de uso de ${NOMBRE_APP}`}>
       <p>Última actualización: {FECHA_AVISO}.</p>
       <p>
-        CarmenU es un registro ciudadano e independiente de problemas de obra pública en Ciudad del Carmen. Lo opera{" "}
+        {NOMBRE_APP} es un registro ciudadano e independiente de problemas de obra pública en Ciudad del Carmen. Lo opera{" "}
         <Valor valor={r.nombre} falta="nombre completo del responsable" />. No es una app del gobierno municipal y
         reportar aquí no sustituye una denuncia ni un trámite oficial. Al usar la app aceptas estas reglas.
       </p>
@@ -54,7 +54,7 @@ export default function Terminos() {
       <h2>Sin garantías</h2>
       <p>
         Hacemos lo posible para que la app funcione bien, pero no garantizamos que un problema reportado se atienda,
-        ni que la app esté disponible todo el tiempo. El estado de cada reporte (recibido, en proceso, resuelto) es
+        ni que la app esté disponible todo el tiempo. El estado de cada reporte (registrado, en proceso, concluido) es
         informativo.
       </p>
 
