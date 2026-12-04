@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 const scrypt = promisify(scryptCb) as (clave: string, sal: Buffer, largo: number) => Promise<Buffer>;
 const LARGO = 64;
 
-export const MIN_CONTRASENA = 12;
+export const MIN_CONTRASENA = 8;
 
 /** Devuelve "sal:hash" en hex, con scrypt. */
 export async function cifrarContrasena(contrasena: string) {
