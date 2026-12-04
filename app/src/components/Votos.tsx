@@ -5,7 +5,7 @@ import { Text, View } from "react-native";
 export function Votos({ votos }: { votos: number }) {
   return (
     <View className="flex-row items-center gap-1 rounded-full bg-marca-claro px-2 py-0.5" accessibilityLabel={`${votos} votos`}>
-      <Ionicons name="arrow-up" size={13} color="#8E1AAE" />
+      <Ionicons name="arrow-up" size={13} color="#5B11A8" />
       <Text className="text-xs font-bold text-marca">{votos}</Text>
     </View>
   );

@@ -37,7 +37,7 @@ export default function Layout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
-          headerTintColor: "#8E1AAE",
+          headerTintColor: "#5B11A8",
           headerTitleStyle: { color: "#111827", fontWeight: "800" },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: "#FBF7FE" },

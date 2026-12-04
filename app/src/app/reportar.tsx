@@ -23,6 +23,7 @@ import { crearReporte, ErrorApi } from "@/lib/api";
 import { dentroDeCarmen, MAX_DESCRIPCION, REGION_CARMEN } from "@/lib/config";
 import { ErrorFoto, prepararFoto, subirFoto, type FotoLista } from "@/lib/foto";
 import { direccionAproximada, ubicacionActual, type Punto } from "@/lib/ubicacion";
+import { textoSobre } from "@/lib/marca";
 import { ilustracionCategoria } from "@/lib/categoriaIlustracion";
 import { useCategorias } from "@/lib/useCategorias";
 
@@ -176,7 +177,7 @@ export default function Reportar() {
           )}
           {procesandoFoto ? (
             <View className="mb-3 flex-row items-center gap-2">
-              <ActivityIndicator color="#8E1AAE" />
+              <ActivityIndicator color="#5B11A8" />
               <Text className="text-gray-600">Preparando la foto…</Text>
             </View>
           ) : null}
@@ -229,7 +230,7 @@ export default function Reportar() {
             </MapView>
           </View>
           <View className="flex-row items-center gap-2">
-            <Ionicons name="location" size={16} color={punto ? "#8E1AAE" : "#ADB5BD"} />
+            <Ionicons name="location" size={16} color={punto ? "#5B11A8" : "#ADB5BD"} />
             <Text className="flex-1 text-sm text-gray-600">
               {punto ? (direccion ?? "Dirección aproximada no disponible") : "Aún no hay punto marcado."}
             </Text>
@@ -237,7 +238,7 @@ export default function Reportar() {
         </Seccion>
 
         <Seccion numero={3} titulo="Tipo de problema" listo={pasos[2]!} retraso={160}>
-          {errorCategorias ? <Text className="mb-2 text-sm text-red-700">{errorCategorias}</Text> : null}
+          {errorCategorias ? <Text className="mb-2 text-sm text-magenta">{errorCategorias}</Text> : null}
           <View className="-mx-1 flex-row flex-wrap">
             {categorias.map((c) => {
               const activo = categoriaId === c.id;
@@ -265,7 +266,8 @@ export default function Reportar() {
                       <Image source={ilustracionCategoria(c.nombre)} style={{ width: 52, height: 52 }} contentFit="contain" />
                     </View>
                     <Text
-                      className={`mt-1 text-center text-xs font-extrabold leading-4 ${activo ? "text-white" : "text-gray-800"}`}
+                      className="mt-1 text-center text-xs font-extrabold leading-4"
+                      style={{ color: activo ? textoSobre(c.color) : "#1F2937" }}
                       numberOfLines={2}
                     >
                       {c.nombre}
@@ -288,7 +290,7 @@ export default function Reportar() {
             onChangeText={setDescripcion}
             textAlignVertical="top"
           />
-          <Text className={`mt-1 text-right text-xs ${descripcion.length > MAX_DESCRIPCION - 20 ? "font-bold text-orange-600" : "text-gray-400"}`}>
+          <Text className={`mt-1 text-right text-xs ${descripcion.length > MAX_DESCRIPCION - 20 ? "font-bold text-magenta" : "text-gray-400"}`}>
             {descripcion.length}/{MAX_DESCRIPCION}
           </Text>
         </Seccion>
@@ -352,12 +354,12 @@ function Seccion({
     >
       <View className="mb-3 flex-row items-center gap-3">
         {listo ? (
-          <Animated.View entering={ZoomIn.springify()} className="h-8 w-8 items-center justify-center rounded-full bg-green-500">
+          <Animated.View entering={ZoomIn.springify()} className="h-8 w-8 items-center justify-center rounded-full bg-cian">
             <Ionicons name="checkmark" size={20} color="#fff" />
           </Animated.View>
         ) : (
           <LinearGradient
-            colors={["#5B11A8", "#8E1AAE"]}
+            colors={["#5B11A8", "#5B11A8"]}
             style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" }}
           >
             <Text className="text-sm font-extrabold text-white">{numero}</Text>

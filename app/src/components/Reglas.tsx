@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { NOMBRE_APP } from "@/lib/marca";
+import { NOMBRE_APP, textoSobre } from "@/lib/marca";
 import { abrir, URL_PRIVACIDAD, URL_REGLAS } from "@/lib/reglas";
 import { Boton, DEGRADADO_MARCA } from "./Boton";
 import { Mascota } from "./Mascota";
@@ -16,25 +16,25 @@ type Icono = ComponentProps<typeof Ionicons>["name"];
 const REGLAS: { icono: Icono; color: string; titulo: string; texto: string }[] = [
   {
     icono: "construct",
-    color: "#8E1AAE",
+    color: "#5B11A8",
     titulo: "Solo problemas públicos",
     texto: "Baches, alumbrado, fugas, postes, basura. Nada de asuntos personales ni propaganda.",
   },
   {
     icono: "eye-off",
-    color: "#C92A2A",
+    color: "#E0218A",
     titulo: "Sin caras ni placas",
     texto: "No subas fotos donde se reconozca a una persona o la placa de un vehículo.",
   },
   {
     icono: "hand-left",
-    color: "#E67700",
+    color: "#FFD60A",
     titulo: "Sin acusar a nadie",
     texto: "Describe el problema, no a las personas. Nada de nombres, insultos ni amenazas.",
   },
   {
     icono: "shield-checkmark",
-    color: "#2B8A3E",
+    color: "#00B4D8",
     titulo: "Cuidamos entre todos",
     texto: "Si 3 teléfonos avisan que un reporte es inapropiado, se oculta hasta revisarlo.",
   },
@@ -81,8 +81,8 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
             entering={FadeInDown.delay(200 + i * 90).springify()}
             className="mb-3 flex-row items-start gap-3 rounded-2xl bg-white p-4 shadow-sm"
           >
-            <View className="h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: `${r.color}1A` }}>
-              <Ionicons name={r.icono} size={22} color={r.color} />
+            <View className="h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: r.color }}>
+              <Ionicons name={r.icono} size={22} color={textoSobre(r.color)} />
             </View>
             <View className="flex-1">
               <Text className="text-base font-extrabold text-gray-900">{r.titulo}</Text>
@@ -93,7 +93,7 @@ export function Reglas({ onAceptar }: { onAceptar: () => void }) {
 
         <Animated.View entering={FadeInDown.delay(600)} className="mt-1 rounded-2xl bg-marca-claro p-4">
           <View className="flex-row items-center gap-2">
-            <Ionicons name="lock-closed" size={16} color="#8E1AAE" />
+            <Ionicons name="lock-closed" size={16} color="#5B11A8" />
             <Text className="text-sm font-bold text-marca-oscuro">Tu privacidad</Text>
           </View>
           <Text className="mt-1 text-sm leading-5 text-marca-oscuro">
