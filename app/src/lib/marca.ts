@@ -1,7 +1,7 @@
 import Constants from "expo-constants";
 
 /** Nombre visible de la app. Se define en app.config.ts (una sola línea) para cambiarlo fácil. */
-export const NOMBRE_APP = Constants.expoConfig?.name ?? "CarmenU";
+export const NOMBRE_APP = Constants.expoConfig?.name ?? "Vista Carmelita";
 export const LEMA = "Juntos mejoramos Ciudad del Carmen";
 
 /**

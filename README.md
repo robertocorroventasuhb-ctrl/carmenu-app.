@@ -1,4 +1,6 @@
-# CarmenU · Reportes ciudadanos
+# Vista Carmelita · Reportes ciudadanos
+
+> Antes se llamaba CarmenU; en el código quedan nombres internos como `carmenu` (slug, scheme, bundle id), que no se ven en la app.
 
 App móvil para que la gente de Ciudad del Carmen, Campeche, reporte problemas de obra pública
 (baches, postes caídos, fugas de agua, alumbrado descompuesto) con foto y ubicación en un mapa.
@@ -39,7 +41,7 @@ Variables de `api/.env`:
 | `HUELLA_SAL` | Texto largo y aleatorio para calcular los hashes del dispositivo y la IP. Genera uno con `openssl rand -hex 32`. |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Acceso a Cloudflare R2. |
 | `R2_PUBLIC_URL` | URL pública del bucket, sin `/` al final. Es la que se guarda en `foto_url`. |
-| `RESPONSABLE_NOMBRE`, `RESPONSABLE_DOMICILIO`, `CONTACTO_CORREO` | Datos del responsable que aparecen en `/privacidad` y `/terminos`. El nombre y el domicilio ya tienen valor en `api/src/lib/legal.ts`; estas variables solo los reemplazan. Lo que falte se ve en amarillo como `[PENDIENTE: ...]`. Esas páginas se generan al desplegar: si cambias estas variables, vuelve a desplegar. |
+| `RESPONSABLE_NOMBRE`, `RESPONSABLE_DOMICILIO`, `CONTACTO_CORREO` | Datos del responsable que aparecen en `/privacidad` y `/terminos`. El nombre, el domicilio y el correo ya tienen valor en `api/src/lib/legal.ts`; estas variables solo los reemplazan. Lo que falte se ve en amarillo como `[PENDIENTE: ...]`. Esas páginas se generan al desplegar: si cambias estas variables, vuelve a desplegar. |
 | `AVISO_REVISADO` | Pon `si` cuando un abogado haya revisado el aviso y las reglas; quita la franja de "Borrador". |
 | `PANEL_CODIGO_INICIAL` | Código de un solo uso para crear la primera cuenta del panel desde el navegador. |
 | `CRON_SECRET` | Secreto de la tarea diaria de limpieza (`openssl rand -hex 32`). Vercel lo manda solo a la tarea. |
