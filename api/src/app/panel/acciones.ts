@@ -7,6 +7,7 @@ import { avisosContenido, ESTADOS, moderadores, reportes, sesiones, votos, type 
 import { hashIp } from "@/lib/huella";
 import { registrar } from "@/lib/moderacion";
 import { cifrarContrasena, contrasenaCorrecta, HASH_FALSO, problemaContrasena } from "@/lib/panel/contrasena";
+import { codigoInicialCorrecto } from "@/lib/panel/primera-cuenta";
 import {
   anotarFallo,
   cerrarSesion,
@@ -52,6 +53,36 @@ export async function entrar(f: FormData) {
     redirect("/panel/entrar?error=datos");
   }
   await iniciarSesion(m.id);
+  redirect("/panel");
+}
+
+/** Primera cuenta de administrador (solo si todavía no hay ninguna). */
+export async function crearPrimeraCuenta(f: FormData) {
+  const ip = hashIp(await peticionActual());
+  const PAGINA = "/panel/primera-cuenta?error=";
+  if (await demasiadosIntentos(ip, "")) redirect(PAGINA + "bloqueado");
+  if (!codigoInicialCorrecto(String(f.get("codigo") ?? ""))) {
+    await anotarFallo(ip, "");
+    redirect(PAGINA + "codigo");
+  }
+  const usuario = texto(f, "usuario").toLowerCase();
+  const nombre = texto(f, "nombre").slice(0, 80);
+  const contrasena = String(f.get("contrasena") ?? "");
+  if (!FORMATO_USUARIO.test(usuario)) redirect(PAGINA + "usuario");
+  if (!nombre) redirect(PAGINA + "nombre");
+  if (contrasena !== String(f.get("contrasena2") ?? "")) redirect(PAGINA + "distintas");
+  if (problemaContrasena(contrasena)) redirect(PAGINA + "corta");
+
+  const hash = await cifrarContrasena(contrasena);
+  // Inserta solo si la tabla sigue vacía, en una sola instrucción (evita que se creen dos a la vez).
+  const filas = await db().execute(sql`
+    insert into moderadores (usuario, nombre, contrasena, rol)
+    select ${usuario}, ${nombre}, ${hash}, 'admin'
+    where not exists (select 1 from moderadores)
+    returning id`);
+  const id = (filas as unknown as { rows: { id: number }[] }).rows?.[0]?.id;
+  if (!id) redirect("/panel/entrar");
+  await iniciarSesion(id);
   redirect("/panel");
 }
 

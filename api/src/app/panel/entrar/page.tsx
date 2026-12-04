@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { moderadorActual, MINUTOS_VENTANA } from "@/lib/panel/sesion";
 import { NOMBRE_APP } from "@/lib/legal";
+import { hayModeradores } from "@/lib/panel/primera-cuenta";
 import { entrar } from "../acciones";
 
 const ERRORES: Record<string, string> = {
@@ -10,6 +11,7 @@ const ERRORES: Record<string, string> = {
 
 export default async function Entrar({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if (await moderadorActual()) redirect("/panel");
+  if (!(await hayModeradores())) redirect("/panel/primera-cuenta");
   const { error } = await searchParams;
   return (
     <div className="entrada-caja">
