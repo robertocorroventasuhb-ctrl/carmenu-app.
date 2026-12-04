@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { and, desc, eq, lt, or, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { categorias, reportes } from "@/db/schema";
-import { camposPublicos } from "@/lib/consultas";
+import { camposPublicos, esPublico } from "@/lib/consultas";
 import { huellaDe, MENSAJE_LIMITE, superoLimiteDiario } from "@/lib/huella";
 import { datosDeObjeto, urlPublica } from "@/lib/r2";
 import { MAX_BYTES_FOTO, TIPOS_FOTO } from "@/lib/reglas";
@@ -19,7 +19,7 @@ export async function GET(req: Request) {
     if (!datos.success) return errorValidacion(datos.error);
     const { categoria, estado, limite, cursor } = datos.data;
 
-    const condiciones: (SQL | undefined)[] = [];
+    const condiciones: (SQL | undefined)[] = [esPublico];
     if (categoria) condiciones.push(eq(reportes.categoriaId, categoria));
     if (estado) condiciones.push(eq(reportes.estado, estado));
     if (cursor) {
@@ -89,9 +89,9 @@ export async function POST(req: Request) {
         fotoUrl: urlPublica(d.fotoClave),
         huellaDispositivo: huella.texto,
       })
-      .returning({ id: reportes.id });
+      .returning({ id: reportes.id, folio: reportes.folio });
 
-    return NextResponse.json({ id: nuevo!.id }, { status: 201 });
+    return NextResponse.json({ id: nuevo!.id, folio: nuevo!.folio }, { status: 201 });
   } catch (e) {
     return errorInterno(e);
   }

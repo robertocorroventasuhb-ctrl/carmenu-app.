@@ -12,7 +12,7 @@ type Props = {
 };
 
 export function Chip({ etiqueta, activo, onPress, color, icono }: Props) {
-  const fondo = activo ? (color ?? "#0B7285") : "#FFFFFF";
+  const fondo = activo ? (color ?? "#8E1AAE") : "#FFFFFF";
   return (
     <Tocable
       onPress={onPress}

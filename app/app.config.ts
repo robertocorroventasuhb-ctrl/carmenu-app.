@@ -1,14 +1,18 @@
 import type { ExpoConfig } from "expo/config";
 
+// Nombre visible de la app. Para cambiarlo, cambia solo esta línea (la app lo lee de aquí)
+// y NOMBRE_APP en api/src/lib/legal.ts para las páginas web.
+const NOMBRE = "CarmenU";
+
 const TEXTO_CAMARA =
-  "CarmenU usa la cámara para que tomes una foto del problema que quieres reportar.";
+  `${NOMBRE} usa la cámara para que tomes una foto del problema que quieres reportar.`;
 const TEXTO_FOTOS =
-  "CarmenU necesita acceder a tus fotos para que elijas la imagen del problema que quieres reportar.";
+  `${NOMBRE} necesita acceder a tus fotos para que elijas la imagen del problema que quieres reportar.`;
 const TEXTO_UBICACION =
-  "CarmenU usa tu ubicación solo mientras llenas un reporte, para marcar en el mapa dónde está el problema. Si no la compartes, puedes colocar el punto a mano.";
+  `${NOMBRE} usa tu ubicación solo mientras llenas un reporte, para marcar en el mapa dónde está el problema. Si no la compartes, puedes colocar el punto a mano.`;
 
 const config: ExpoConfig = {
-  name: "CarmenU",
+  name: NOMBRE,
   slug: "carmenu",
   scheme: "carmenu",
   version: "1.0.0",
@@ -29,7 +33,7 @@ const config: ExpoConfig = {
   android: {
     package: "com.carmenu.reportes",
     adaptiveIcon: {
-      backgroundColor: "#0B7285",
+      backgroundColor: "#7B1FA2",
       foregroundImage: "./assets/android-icon-foreground.png",
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
@@ -46,7 +50,7 @@ const config: ExpoConfig = {
         image: "./assets/splash-icon.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#0B7285",
+        backgroundColor: "#7B1FA2",
       },
     ],
     [

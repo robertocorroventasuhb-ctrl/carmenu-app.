@@ -1,4 +1,4 @@
-import { HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 function variable(nombre: string) {
@@ -51,3 +51,12 @@ export function urlPublica(clave: string) {
 }
 
 export const FORMATO_CLAVE = /^reportes\/[0-9a-f-]{36}\.(jpg|png|webp)$/;
+
+/** Borra la foto de un reporte a partir de su URL pública. No falla si ya no existe. */
+export async function borrarFoto(fotoUrl: string) {
+  const base = `${variable("R2_PUBLIC_URL").replace(/\/$/, "")}/`;
+  if (!fotoUrl.startsWith(base)) return;
+  const clave = fotoUrl.slice(base.length);
+  if (!FORMATO_CLAVE.test(clave)) return;
+  await r2().send(new DeleteObjectCommand({ Bucket: variable("R2_BUCKET"), Key: clave }));
+}

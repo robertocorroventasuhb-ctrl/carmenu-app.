@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { NOMBRE_APP } from "@/lib/legal";
 
 export const metadata: Metadata = {
-  title: "CarmenU",
+  title: NOMBRE_APP,
   description: "Reportes ciudadanos de Ciudad del Carmen, Campeche.",
 };
 

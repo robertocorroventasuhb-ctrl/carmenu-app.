@@ -17,9 +17,10 @@ import Animated, {
 import { Boton } from "@/components/Boton";
 import { IconoCategoria } from "@/components/CategoriaEtiqueta";
 import { EstadoEtiqueta } from "@/components/EstadoEtiqueta";
+import { SinConexion } from "@/components/SinConexion";
 import { Tocable, vibrar } from "@/components/Tocable";
 import { enviarAviso, obtenerReporte, votar } from "@/lib/api";
-import { fecha } from "@/lib/formato";
+import { fecha, folio } from "@/lib/formato";
 import type { Reporte } from "@/lib/tipos";
 
 const proveedorMapa = Platform.OS === "android" ? PROVIDER_GOOGLE : PROVIDER_DEFAULT;
@@ -57,25 +58,26 @@ export default function DetalleReporte() {
     }
   }
 
+  const [intento, setIntento] = useState(0);
   useEffect(() => {
     if (!id) return;
+    setError(null);
     obtenerReporte(id)
       .then(setReporte)
       .catch((e: Error) => setError(e.message));
-  }, [id]);
+  }, [id, intento]);
 
   if (error) {
     return (
-      <View className="flex-1 items-center justify-center bg-gray-50 p-6">
-        <Ionicons name="cloud-offline-outline" size={48} color="#9CA3AF" />
-        <Text className="mt-3 text-center text-gray-700">{error}</Text>
+      <View className="flex-1 justify-center bg-gray-50">
+        <SinConexion mensaje={error} onReintentar={() => setIntento((n) => n + 1)} />
       </View>
     );
   }
   if (!reporte) {
     return (
       <View className="flex-1 items-center justify-center bg-gray-50">
-        <ActivityIndicator size="large" color="#0B7285" />
+        <ActivityIndicator size="large" color="#8E1AAE" />
       </View>
     );
   }
@@ -109,7 +111,7 @@ export default function DetalleReporte() {
       <View className="-mt-3 rounded-t-3xl bg-gray-50 px-4 pt-5">
         <Animated.View entering={FadeInDown.delay(100).springify()} className="mb-4 flex-row items-center justify-between">
           <EstadoEtiqueta estado={reporte.estado} />
-          <Text className="text-xs text-gray-500">Reporte ciudadano</Text>
+          <Text className="text-sm font-extrabold text-gray-500">Folio {folio(reporte.folio)}</Text>
         </Animated.View>
 
         {/* Text muestra el contenido tal cual, sin interpretar HTML ni código. */}
@@ -127,21 +129,21 @@ export default function DetalleReporte() {
             accessibilityRole="button"
             accessibilityState={{ selected: !!reporte.yaVoto }}
             className="mb-5 overflow-hidden rounded-2xl"
-            style={{ shadowColor: "#0B7285", shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}
+            style={{ shadowColor: "#8E1AAE", shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}
           >
             <LinearGradient
-              colors={reporte.yaVoto ? ["#E3FAFC", "#C5F6FA"] : ["#0FA3B1", "#0B7285"]}
+              colors={reporte.yaVoto ? ["#F8E8FF", "#F0D2FF"] : ["#5B11A8", "#8E1AAE"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{ flexDirection: "row", alignItems: "center", padding: 16, gap: 12 }}
             >
               {votando ? (
-                <ActivityIndicator color={reporte.yaVoto ? "#0B7285" : "#fff"} />
+                <ActivityIndicator color={reporte.yaVoto ? "#8E1AAE" : "#fff"} />
               ) : (
                 <Ionicons
                   name={reporte.yaVoto ? "checkmark-circle" : "arrow-up-circle"}
                   size={34}
-                  color={reporte.yaVoto ? "#0B7285" : "#fff"}
+                  color={reporte.yaVoto ? "#8E1AAE" : "#fff"}
                 />
               )}
               <View className="flex-1">
@@ -163,10 +165,11 @@ export default function DetalleReporte() {
         {/* Ubicación */}
         <Animated.View entering={FadeInDown.delay(280).springify()} className="mb-6 overflow-hidden rounded-2xl bg-white shadow-sm">
           <View className="flex-row items-center gap-2 p-4">
-            <Ionicons name="location" size={20} color="#0B7285" />
+            <Ionicons name="location" size={20} color="#8E1AAE" />
             <Text className="flex-1 text-sm font-medium text-gray-800">
               {reporte.direccionAproximada ?? "Dirección aproximada no disponible"}
             </Text>
+            <Text className="text-xs text-gray-400">±30 m</Text>
           </View>
           <View className="h-44">
             <MapView
@@ -205,12 +208,17 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
     setEnviando(true);
     try {
       const texto = detalle.trim() ? `${motivo}: ${detalle.trim()}` : motivo;
-      await enviarAviso(reporteId, texto.slice(0, 500));
+      const r = await enviarAviso(reporteId, texto.slice(0, 500));
       onCerrar();
       setMotivo(null);
       setDetalle("");
       vibrar("exito");
-      Alert.alert("Gracias por avisarnos", "Revisaremos este reporte.");
+      Alert.alert(
+        "Gracias por avisarnos",
+        r.yaAvisaste
+          ? "Ya habías avisado sobre este reporte. Lo revisaremos."
+          : "Lo revisaremos. Si varias personas avisan, el reporte se oculta hasta que lo revisemos.",
+      );
     } catch (e) {
       Alert.alert("No se pudo enviar", (e as Error).message);
     } finally {
@@ -227,7 +235,7 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
             <Ionicons name="flag" size={20} color="#C92A2A" />
             <Text className="text-lg font-extrabold text-gray-900">Reportar contenido inapropiado</Text>
           </View>
-          <Text className="mb-4 text-sm text-gray-600">Revisaremos el reporte a mano.</Text>
+          <Text className="mb-4 text-sm text-gray-600">Lo revisa una persona del equipo. Si 3 teléfonos avisan, se oculta mientras tanto.</Text>
           {MOTIVOS.map((m) => {
             const activo = motivo === m;
             return (
@@ -239,7 +247,7 @@ function AvisoContenido({ reporteId, visible, onCerrar }: { reporteId: string; v
                   activo ? "border-marca bg-marca-claro" : "border-gray-100 bg-gray-50"
                 }`}
               >
-                <Ionicons name={activo ? "radio-button-on" : "radio-button-off"} size={20} color={activo ? "#0B7285" : "#9CA3AF"} />
+                <Ionicons name={activo ? "radio-button-on" : "radio-button-off"} size={20} color={activo ? "#8E1AAE" : "#9CA3AF"} />
                 <Text className={`flex-1 text-sm ${activo ? "font-bold text-marca-oscuro" : "text-gray-800"}`}>{m}</Text>
               </Tocable>
             );

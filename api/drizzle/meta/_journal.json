@@ -22,6 +22,20 @@
       "when": 1795746862006,
       "tag": "0002_votos",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796359850987,
+      "tag": "0003_moderacion",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796360669688,
+      "tag": "0004_folio",
+      "breakpoints": true
     }
   ]
 }

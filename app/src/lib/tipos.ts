@@ -4,6 +4,7 @@ export type Categoria = { id: number; nombre: string; color: string };
 
 export type Reporte = {
   id: string;
+  folio: number;
   descripcion: string;
   latitud: number;
   longitud: number;
@@ -16,3 +17,5 @@ export type Reporte = {
   yaVoto?: boolean;
   categoria: Categoria;
 };
+
+export type Estadisticas = { total: number; enProceso: number; resueltos: number };

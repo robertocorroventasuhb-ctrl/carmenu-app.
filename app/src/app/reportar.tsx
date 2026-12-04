@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import * as ImagePicker from "expo-image-picker";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring, ZoomIn } from "react-native-reanimated";
 import {
@@ -18,13 +18,12 @@ import {
 } from "react-native";
 import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE, type MapPressEvent } from "react-native-maps";
 import { Boton } from "@/components/Boton";
-import { Chip } from "@/components/Chip";
-import { vibrar } from "@/components/Tocable";
+import { Tocable, vibrar } from "@/components/Tocable";
 import { crearReporte, ErrorApi } from "@/lib/api";
 import { dentroDeCarmen, MAX_DESCRIPCION, REGION_CARMEN } from "@/lib/config";
 import { ErrorFoto, prepararFoto, subirFoto, type FotoLista } from "@/lib/foto";
 import { direccionAproximada, ubicacionActual, type Punto } from "@/lib/ubicacion";
-import { iconoCategoria } from "@/lib/categoriaIcono";
+import { ilustracionCategoria } from "@/lib/categoriaIlustracion";
 import { useCategorias } from "@/lib/useCategorias";
 
 const proveedorMapa = Platform.OS === "android" ? PROVIDER_GOOGLE : PROVIDER_DEFAULT;
@@ -40,7 +39,9 @@ export default function Reportar() {
   const [punto, setPunto] = useState<Punto | null>(null);
   const [estadoUbicacion, setEstadoUbicacion] = useState<EstadoUbicacion>("buscando");
   const [direccion, setDireccion] = useState<string | null>(null);
-  const [categoriaId, setCategoriaId] = useState<number | null>(null);
+  // Si se llegó desde un botón de categoría del inicio, ya viene elegida.
+  const { categoria: categoriaInicial } = useLocalSearchParams<{ categoria?: string }>();
+  const [categoriaId, setCategoriaId] = useState<number | null>(Number(categoriaInicial) || null);
   const [descripcion, setDescripcion] = useState("");
   const [enviando, setEnviando] = useState(false);
 
@@ -126,7 +127,7 @@ export default function Reportar() {
     setEnviando(true);
     try {
       const fotoClave = await subirFoto(foto);
-      const { id } = await crearReporte({
+      const { id, folio } = await crearReporte({
         categoriaId,
         descripcion: texto,
         latitud: Number(punto.latitude.toFixed(6)),
@@ -135,8 +136,7 @@ export default function Reportar() {
         fotoClave,
       });
       vibrar("exito");
-      Alert.alert("¡Reporte enviado!", "Gracias por ayudar a mejorar Ciudad del Carmen.");
-      router.replace({ pathname: "/reporte/[id]", params: { id } });
+      router.replace({ pathname: "/recibido", params: { id, folio: String(folio) } });
     } catch (e) {
       if (e instanceof ErrorApi && e.codigo === "limite_diario") {
         Alert.alert("Límite diario alcanzado", e.message);
@@ -176,7 +176,7 @@ export default function Reportar() {
           )}
           {procesandoFoto ? (
             <View className="mb-3 flex-row items-center gap-2">
-              <ActivityIndicator color="#0B7285" />
+              <ActivityIndicator color="#8E1AAE" />
               <Text className="text-gray-600">Preparando la foto…</Text>
             </View>
           ) : null}
@@ -223,13 +223,13 @@ export default function Reportar() {
                       setPunto({ ...punto });
                     }
                   }}
-                  pinColor="#F76707"
+                  pinColor="#E0218A"
                 />
               ) : null}
             </MapView>
           </View>
           <View className="flex-row items-center gap-2">
-            <Ionicons name="location" size={16} color={punto ? "#0B7285" : "#ADB5BD"} />
+            <Ionicons name="location" size={16} color={punto ? "#8E1AAE" : "#ADB5BD"} />
             <Text className="flex-1 text-sm text-gray-600">
               {punto ? (direccion ?? "Dirección aproximada no disponible") : "Aún no hay punto marcado."}
             </Text>
@@ -238,17 +238,42 @@ export default function Reportar() {
 
         <Seccion numero={3} titulo="Tipo de problema" listo={pasos[2]!} retraso={160}>
           {errorCategorias ? <Text className="mb-2 text-sm text-red-700">{errorCategorias}</Text> : null}
-          <View className="flex-row flex-wrap gap-y-2">
-            {categorias.map((c) => (
-              <Chip
-                key={c.id}
-                etiqueta={c.nombre}
-                color={c.color}
-                icono={iconoCategoria(c.nombre)}
-                activo={categoriaId === c.id}
-                onPress={() => setCategoriaId(c.id)}
-              />
-            ))}
+          <View className="-mx-1 flex-row flex-wrap">
+            {categorias.map((c) => {
+              const activo = categoriaId === c.id;
+              return (
+                <View key={c.id} style={{ width: "33.33%", padding: 4 }}>
+                  <Tocable
+                    onPress={() => setCategoriaId(c.id)}
+                    escala={0.92}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: activo }}
+                    accessibilityLabel={c.nombre}
+                    className="items-center rounded-2xl p-2"
+                    style={{
+                      backgroundColor: activo ? c.color : "#FFFFFF",
+                      borderWidth: 2,
+                      borderColor: activo ? c.color : "#EEE6F5",
+                      shadowColor: c.color,
+                      shadowOpacity: activo ? 0.35 : 0,
+                      shadowRadius: 8,
+                      shadowOffset: { width: 0, height: 3 },
+                      elevation: activo ? 4 : 0,
+                    }}
+                  >
+                    <View className="h-14 w-14 items-center justify-center rounded-xl" style={{ backgroundColor: activo ? "transparent" : c.color }}>
+                      <Image source={ilustracionCategoria(c.nombre)} style={{ width: 52, height: 52 }} contentFit="contain" />
+                    </View>
+                    <Text
+                      className={`mt-1 text-center text-xs font-extrabold leading-4 ${activo ? "text-white" : "text-gray-800"}`}
+                      numberOfLines={2}
+                    >
+                      {c.nombre}
+                    </Text>
+                  </Tocable>
+                </View>
+              );
+            })}
           </View>
         </Seccion>
 
@@ -299,7 +324,7 @@ function Progreso({ completos, total }: { completos: number; total: number }) {
       </View>
       <View className="h-2 overflow-hidden rounded-full bg-gray-100">
         <Animated.View style={[{ height: "100%", borderRadius: 999, overflow: "hidden" }, estilo]}>
-          <LinearGradient colors={["#0FA3B1", "#F76707"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1 }} />
+          <LinearGradient colors={["#5B11A8", "#E0218A"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1 }} />
         </Animated.View>
       </View>
     </View>
@@ -332,7 +357,7 @@ function Seccion({
           </Animated.View>
         ) : (
           <LinearGradient
-            colors={["#0FA3B1", "#0B7285"]}
+            colors={["#5B11A8", "#8E1AAE"]}
             style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" }}
           >
             <Text className="text-sm font-extrabold text-white">{numero}</Text>
