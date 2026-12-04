@@ -1,7 +1,12 @@
-/** Datos del responsable para el aviso de privacidad. Se llenan con variables de entorno. */
+/**
+ * Datos del responsable para el aviso de privacidad (la LFPDPPP pide publicarlos).
+ * Las variables de entorno, si existen, tienen prioridad sobre estos valores.
+ */
 export const responsable = {
-  nombre: process.env.RESPONSABLE_NOMBRE?.trim() || null,
-  domicilio: process.env.RESPONSABLE_DOMICILIO?.trim() || null,
+  nombre: process.env.RESPONSABLE_NOMBRE?.trim() || "José Roberto Corro Mateo",
+  domicilio:
+    process.env.RESPONSABLE_DOMICILIO?.trim() ||
+    "Av. Periférica Norte 232, Col. San Agustín del Palmar, Ciudad del Carmen, Campeche",
   correo: process.env.CONTACTO_CORREO?.trim() || null,
 };
 
