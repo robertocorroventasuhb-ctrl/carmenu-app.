@@ -34,7 +34,7 @@ const REGLAS: { icono: Icono; color: string; titulo: string; texto: string }[] =
   },
   {
     icono: "shield-checkmark",
-    color: "#00B4D8",
+    color: "#5B11A8",
     titulo: "Cuidamos entre todos",
     texto: "Si 3 teléfonos avisan que un reporte es inapropiado, se oculta hasta revisarlo.",
   },

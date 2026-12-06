@@ -43,7 +43,7 @@ function Confeti({ color, x, retraso }: { color: string; x: number; retraso: num
   );
 }
 
-const COLORES = [C.amarillo, C.cian, C.cian, C.magenta, "#FFFFFF"];
+const COLORES = [C.amarillo, C.magenta, C.lilaMedio, C.amarillo, "#FFFFFF"];
 
 export default function Recibido() {
   const { id, folio } = useLocalSearchParams<{ id: string; folio: string }>();

@@ -12,8 +12,8 @@
   --peligro-claro: #FDE7F2;
   --alerta: #5B11A8;
   --alerta-claro: #FFF6CC;
-  --ok: #00B4D8;
-  --ok-claro: #E0F7FF;
+  --ok: #E0218A;
+  --ok-claro: #FDE7F2;
 }
 .panel { background: var(--fondo); min-height: 100vh; color: var(--texto); }
 .panel * { box-sizing: border-box; }
@@ -44,7 +44,7 @@ h2.sub { font-size: 17px; margin: 0 0 12px; }
 .etq { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--marca-claro); color: var(--marca-oscuro); }
 .etq.peligro { background: var(--peligro-claro); color: var(--peligro); }
 .etq.alerta { background: #ffd60a; color: var(--marca-oscuro); }
-.etq.ok { background: var(--ok); color: var(--marca-oscuro); }
+.etq.ok { background: var(--ok); color: #fff; }
 .etq.gris { background: #f1f3f5; color: #495057; }
 .vacio { text-align: center; color: var(--suave); padding: 40px 16px; }
 .mensaje { padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }

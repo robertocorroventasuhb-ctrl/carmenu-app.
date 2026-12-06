@@ -354,7 +354,7 @@ function Seccion({
     >
       <View className="mb-3 flex-row items-center gap-3">
         {listo ? (
-          <Animated.View entering={ZoomIn.springify()} className="h-8 w-8 items-center justify-center rounded-full bg-cian">
+          <Animated.View entering={ZoomIn.springify()} className="h-8 w-8 items-center justify-center rounded-full bg-magenta">
             <Ionicons name="checkmark" size={20} color="#fff" />
           </Animated.View>
         ) : (

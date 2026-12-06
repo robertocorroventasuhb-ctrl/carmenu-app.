@@ -44,8 +44,8 @@ export function folio(n: number) {
   return `#${String(n).padStart(6, "0")}`;
 }
 
-/** Texto legible sobre un color de la paleta: morado sobre amarillo y cian, blanco sobre morado y magenta. */
+/** Texto legible sobre un color de la paleta: morado sobre amarillo, blanco sobre morado y magenta. */
 export function textoSobre(fondo: string) {
   const f = fondo.toUpperCase();
-  return f === "#FFD60A" || f === "#00B4D8" ? "#5B11A8" : "#FFFFFF";
+  return f === "#FFD60A" ? "#5B11A8" : "#FFFFFF";
 }

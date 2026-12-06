@@ -89,17 +89,17 @@ export default function Inicio() {
           <LinearGradient colors={[C.morado, C.morado, C.magenta]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18 }}>
             {/* Círculos decorativos */}
             <View style={{ position: "absolute", right: -26, top: -26, width: 140, height: 140, borderRadius: 70, backgroundColor: C.amarillo, opacity: 0.95 }} />
-            <View style={{ position: "absolute", right: 112, top: 14, width: 22, height: 22, borderRadius: 11, backgroundColor: C.cian }} />
-            <View style={{ position: "absolute", right: 122, top: 86, width: 12, height: 12, borderRadius: 6, backgroundColor: C.cian }} />
+            <View style={{ position: "absolute", right: 112, top: 14, width: 22, height: 22, borderRadius: 11, backgroundColor: C.amarillo }} />
+            <View style={{ position: "absolute", right: 122, top: 86, width: 12, height: 12, borderRadius: 6, backgroundColor: C.magenta }} />
             <Mascota alto={126} style={{ position: "absolute", right: 10, top: 6 }} />
 
             <Text className="pr-28 text-sm font-bold text-white/85">¡Hola, vecina o vecino!</Text>
             <Text className="mt-0.5 pr-28 text-2xl font-extrabold leading-8 text-white">¿Qué mejoramos hoy en Carmen?</Text>
 
             <View className="mt-5 flex-row gap-2">
-              <Dato numero={stats?.resueltos} etiqueta="Concluidos" color={C.cian} icono="checkmark-circle" />
+              <Dato numero={stats?.resueltos} etiqueta="Concluidos" color={C.magenta} icono="checkmark-circle" />
               <Dato numero={stats?.enProceso} etiqueta="En proceso" color={C.amarillo} icono="time" />
-              <Dato numero={stats?.total} etiqueta="Reportes" color={C.cian} icono="megaphone" />
+              <Dato numero={stats?.total} etiqueta="Reportes" color="#FFFFFF" icono="megaphone" />
             </View>
           </LinearGradient>
         </Animated.View>

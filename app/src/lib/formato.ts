@@ -1,9 +1,9 @@
 import type { Estado } from "./tipos";
 
 export const ESTADOS: { valor: Estado; etiqueta: string; color: string; fondo: string }[] = [
-  { valor: "recibido", etiqueta: "Registrado", color: "#5B11A8", fondo: "#E0F7FF" },
+  { valor: "recibido", etiqueta: "Registrado", color: "#5B11A8", fondo: "#F8E8FF" },
   { valor: "en_proceso", etiqueta: "En proceso", color: "#5B11A8", fondo: "#FFF6CC" },
-  { valor: "resuelto", etiqueta: "Concluido", color: "#5B11A8", fondo: "#E0F7FF" },
+  { valor: "resuelto", etiqueta: "Concluido", color: "#E0218A", fondo: "#FDE7F2" },
 ];
 
 export function infoEstado(estado: Estado) {
