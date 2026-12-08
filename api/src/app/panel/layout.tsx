@@ -33,6 +33,7 @@ export default async function LayoutPanel({ children }: { children: ReactNode })
               <Link href="/panel">Reportes</Link>
               <Link href="/panel/bitacora">Bitácora</Link>
               {yo.rol === "admin" ? <Link href="/panel/moderadores">Moderadores</Link> : null}
+              {yo.rol === "admin" ? <Link href="/panel/fotos">Fotos</Link> : null}
               <Link href="/panel/cuenta">Mi cuenta</Link>
               <form action={salir}>
                 <button type="submit">Salir</button>
