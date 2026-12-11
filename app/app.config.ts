@@ -14,6 +14,7 @@ const TEXTO_UBICACION =
 const config: ExpoConfig = {
   name: NOMBRE,
   slug: "carmenu",
+  owner: "mateo0018s-team",
   scheme: "carmenu",
   version: "1.0.0",
   orientation: "portrait",
@@ -80,7 +81,7 @@ const config: ExpoConfig = {
   experiments: { typedRoutes: true },
   extra: {
     router: {},
-    eas: { projectId: process.env.EAS_PROJECT_ID },
+    eas: { projectId: "f2614d3f-1d20-46b5-84a0-60682c21e523" },
   },
 };
 
