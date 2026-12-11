@@ -43,3 +43,9 @@ export const NOMBRE_ACCION: Record<string, string> = {
 export function folio(n: number) {
   return `#${String(n).padStart(6, "0")}`;
 }
+
+/** Texto legible sobre un color de la paleta: morado sobre amarillo, blanco sobre morado y magenta. */
+export function textoSobre(fondo: string) {
+  const f = fondo.toUpperCase();
+  return f === "#FFD60A" ? "#5B11A8" : "#FFFFFF";
+}

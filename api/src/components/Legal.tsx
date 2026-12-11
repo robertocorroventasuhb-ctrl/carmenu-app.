@@ -4,7 +4,7 @@ import { revisadoPorAbogado } from "@/lib/legal";
 /** Marca un dato que falta llenar, para que se vea a simple vista. */
 export function Pendiente({ children }: { children: ReactNode }) {
   return (
-    <mark style={{ background: "#FFF3BF", padding: "0 4px", borderRadius: 4, fontWeight: 600 }}>
+    <mark style={{ background: "#FFF6CC", padding: "0 4px", borderRadius: 4, fontWeight: 600 }}>
       [PENDIENTE: {children}]
     </mark>
   );
@@ -20,9 +20,9 @@ export function PaginaLegal({ titulo, children }: { titulo: string; children: Re
       {revisadoPorAbogado ? null : (
         <p
           style={{
-            background: "#FFF4E6",
-            border: "1px solid #FFD8A8",
-            color: "#9C4A00",
+            background: "#FFF6CC",
+            border: "1px solid #FFD60A",
+            color: "#5B11A8",
             padding: "10px 14px",
             borderRadius: 10,
             fontSize: 14,

@@ -1,6 +1,6 @@
 /* Estilos del panel de moderación. Solo se cargan en /panel. */
 :root {
-  --marca: #8e1aae;
+  --marca: #5B11A8;
   --marca-oscuro: #5b11a8;
   --marca-claro: #f8e8ff;
   --fondo: #f4f6f8;
@@ -8,17 +8,17 @@
   --texto: #1f2937;
   --suave: #6b7280;
   --borde: #e5e7eb;
-  --peligro: #c92a2a;
-  --peligro-claro: #fff5f5;
-  --alerta: #b45309;
-  --alerta-claro: #fff7e6;
-  --ok: #2b8a3e;
-  --ok-claro: #ebfbee;
+  --peligro: #E0218A;
+  --peligro-claro: #FDE7F2;
+  --alerta: #5B11A8;
+  --alerta-claro: #FFF6CC;
+  --ok: #E0218A;
+  --ok-claro: #FDE7F2;
 }
 .panel { background: var(--fondo); min-height: 100vh; color: var(--texto); }
 .panel * { box-sizing: border-box; }
 .panel a { color: var(--marca); }
-.barra { background: linear-gradient(120deg, #5b11a8, #9d1fb0 55%, #e0218a); color: #fff; border-bottom: 4px solid #ffd60a; }
+.barra { background: linear-gradient(120deg, #5b11a8, #e0218a); color: #fff; border-bottom: 4px solid #ffd60a; }
 .barra-dentro { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .barra .logo { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; margin-right: auto; }
 .barra nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
@@ -43,12 +43,12 @@ h2.sub { font-size: 17px; margin: 0 0 12px; }
 .etiquetas { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .etq { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--marca-claro); color: var(--marca-oscuro); }
 .etq.peligro { background: var(--peligro-claro); color: var(--peligro); }
-.etq.alerta { background: var(--alerta-claro); color: var(--alerta); }
-.etq.ok { background: var(--ok-claro); color: var(--ok); }
+.etq.alerta { background: #ffd60a; color: var(--marca-oscuro); }
+.etq.ok { background: var(--ok); color: #fff; }
 .etq.gris { background: #f1f3f5; color: #495057; }
 .vacio { text-align: center; color: var(--suave); padding: 40px 16px; }
 .mensaje { padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
-.mensaje.ok { background: var(--ok-claro); color: var(--ok); }
+.mensaje.ok { background: var(--ok-claro); color: var(--marca-oscuro); border-left: 4px solid var(--ok); }
 .mensaje.error { background: var(--peligro-claro); color: var(--peligro); }
 .detalle { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 860px) { .detalle { grid-template-columns: 1.2fr 1fr; } }
@@ -63,7 +63,7 @@ h2.sub { font-size: 17px; margin: 0 0 12px; }
 .boton.secundario { background: #fff; color: var(--marca); }
 .boton.secundario:hover { background: var(--marca-claro); }
 .boton.peligro { background: var(--peligro); border-color: var(--peligro); }
-.boton.peligro:hover { background: #a61e1e; }
+.boton.peligro:hover { background: #E0218A; }
 .campo { display: grid; gap: 4px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
 .campo input, .campo select, input.entrada, select.entrada { font: inherit; font-weight: 400; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; min-width: 0; }
 .campo small { font-weight: 400; color: var(--suave); }

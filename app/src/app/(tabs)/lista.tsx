@@ -132,7 +132,7 @@ export default function Lista() {
         onEndReached={cargarMas}
         onEndReachedThreshold={0.5}
         refreshControl={
-          <RefreshControl refreshing={refrescando} onRefresh={() => cargarPrimera(true)} colors={["#8E1AAE"]} tintColor="#8E1AAE" />
+          <RefreshControl refreshing={refrescando} onRefresh={() => cargarPrimera(true)} colors={["#5B11A8"]} tintColor="#5B11A8" />
         }
         ListEmptyComponent={
           cargando ? undefined : (
@@ -149,7 +149,7 @@ export default function Lista() {
         ListFooterComponent={
           cargando ? (
             <View className="p-6">
-              <ActivityIndicator color="#8E1AAE" />
+              <ActivityIndicator color="#5B11A8" />
             </View>
           ) : error && reportes.length ? (
             <View className="py-3">

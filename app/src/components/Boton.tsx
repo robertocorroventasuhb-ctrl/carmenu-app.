@@ -20,7 +20,7 @@ export const DEGRADADO_MARCA = DEGRADADO;
 
 export function Boton({ texto, onPress, variante = "primario", icono, cargando, deshabilitado, className = "" }: Props) {
   const inactivo = deshabilitado || cargando;
-  const colorTexto = { primario: "#FFFFFF", secundario: "#8E1AAE", peligro: "#C92A2A" }[variante];
+  const colorTexto = { primario: "#FFFFFF", secundario: "#5B11A8", peligro: "#E0218A" }[variante];
 
   const contenido = cargando ? (
     <ActivityIndicator color={colorTexto} />
@@ -42,7 +42,7 @@ export function Boton({ texto, onPress, variante = "primario", icono, cargando, 
       className={`overflow-hidden rounded-2xl ${inactivo ? "opacity-60" : ""} ${className}`}
       style={
         variante === "primario"
-          ? { shadowColor: "#8E1AAE", shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 5 }
+          ? { shadowColor: "#5B11A8", shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 5 }
           : undefined
       }
     >
@@ -55,8 +55,8 @@ export function Boton({ texto, onPress, variante = "primario", icono, cargando, 
           className="rounded-2xl border-2 px-4"
           style={{
             paddingVertical: 13,
-            borderColor: variante === "peligro" ? "#FFC9C9" : "#8E1AAE",
-            backgroundColor: variante === "peligro" ? "#FFF5F5" : "#FFFFFF",
+            borderColor: variante === "peligro" ? "#F7B7D8" : "#5B11A8",
+            backgroundColor: variante === "peligro" ? "#FDE7F2" : "#FFFFFF",
           }}
         >
           {contenido}

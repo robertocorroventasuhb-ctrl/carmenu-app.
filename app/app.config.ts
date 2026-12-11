@@ -2,7 +2,7 @@ import type { ExpoConfig } from "expo/config";
 
 // Nombre visible de la app. Para cambiarlo, cambia solo esta línea (la app lo lee de aquí)
 // y NOMBRE_APP en api/src/lib/legal.ts para las páginas web.
-const NOMBRE = "CarmenU";
+const NOMBRE = "Vista Carmelita";
 
 const TEXTO_CAMARA =
   `${NOMBRE} usa la cámara para que tomes una foto del problema que quieres reportar.`;

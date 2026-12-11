@@ -124,7 +124,7 @@ export default function Mapa() {
                 </View>
                 <View className="flex-row items-center">
                   <Text className="text-sm font-bold text-marca">Ver detalle</Text>
-                  <Ionicons name="chevron-forward" size={16} color="#8E1AAE" />
+                  <Ionicons name="chevron-forward" size={16} color="#5B11A8" />
                 </View>
               </View>
             </Tocable>
@@ -143,7 +143,7 @@ export default function Mapa() {
             vibracion="media"
             accessibilityRole="button"
             className="overflow-hidden rounded-full"
-            style={{ shadowColor: "#B08800", shadowOpacity: 0.45, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 10 }}
+            style={{ shadowColor: "#5B11A8", shadowOpacity: 0.45, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 10 }}
           >
             <LinearGradient
               colors={DEGRADADO_AMARILLO}
@@ -151,8 +151,8 @@ export default function Mapa() {
               end={{ x: 1, y: 1 }}
               style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 28, paddingVertical: 16 }}
             >
-              <Ionicons name="camera" size={24} color={C.moradoProfundo} />
-              <Text className="text-lg font-extrabold" style={{ color: C.moradoProfundo }}>
+              <Ionicons name="camera" size={24} color={C.morado} />
+              <Text className="text-lg font-extrabold" style={{ color: C.morado }}>
                 Reportar problema
               </Text>
             </LinearGradient>
