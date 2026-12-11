@@ -5,6 +5,10 @@
 name: Armar app del teléfono
 
 on:
+  # Mientras la rama de trabajo no esté en main, cada cambio en app/ arma un APK de prueba.
+  push:
+    branches: ["claude/**"]
+    paths: ["app/**", ".github/workflows/app-build.yml"]
   workflow_dispatch:
     inputs:
       perfil:
@@ -36,4 +40,4 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: eas build --profile ${{ inputs.perfil }} --platform ${{ inputs.plataforma }} --non-interactive --no-wait
+      - run: eas build --profile ${{ inputs.perfil || 'preview' }} --platform ${{ inputs.plataforma || 'android' }} --non-interactive --no-wait
