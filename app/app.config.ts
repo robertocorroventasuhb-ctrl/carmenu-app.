@@ -33,7 +33,7 @@ const config: ExpoConfig = {
   android: {
     package: "com.carmenu.reportes",
     adaptiveIcon: {
-      backgroundColor: "#7B1FA2",
+      backgroundColor: "#5B11A8",
       foregroundImage: "./assets/android-icon-foreground.png",
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
@@ -50,7 +50,7 @@ const config: ExpoConfig = {
         image: "./assets/splash-icon.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#7B1FA2",
+        backgroundColor: "#5B11A8",
       },
     ],
     [
