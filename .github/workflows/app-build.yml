@@ -1,0 +1,39 @@
+# Arma la app del teléfono en los servidores de Expo (EAS Build).
+# Se lanza a mano desde GitHub: pestaña "Actions" → "Armar app del teléfono" → "Run workflow".
+# Necesita el secreto EXPO_TOKEN (cuenta de Expo) y, para el mapa en Android,
+# GOOGLE_MAPS_API_KEY_ANDROID como variable de entorno del proyecto en expo.dev.
+name: Armar app del teléfono
+
+on:
+  workflow_dispatch:
+    inputs:
+      perfil:
+        description: "preview = APK para probar en tu celular; production = paquete para Google Play"
+        type: choice
+        options: [preview, production]
+        default: preview
+      plataforma:
+        type: choice
+        options: [android, ios, all]
+        default: android
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: eas build --profile ${{ inputs.perfil }} --platform ${{ inputs.plataforma }} --non-interactive --no-wait
